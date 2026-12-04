@@ -1,0 +1,4681 @@
+{
+ "kind": "academic-intelligence-store",
+ "schemaVersion": 1,
+ "student": {
+  "name": "Demo Student (synthetic)",
+  "id": "DEMO-0001",
+  "school": "Synthetic High School",
+  "gradeLevel": 11,
+  "district": "Demo USD"
+ },
+ "portal": {
+  "baseURL": "",
+  "lastSync": null,
+  "source": "synthetic"
+ },
+ "courses": [
+  {
+   "id": "demo_c1",
+   "name": "AP Calculus BC",
+   "courseCode": "MATH510",
+   "teacher": "Ramirez",
+   "period": "1",
+   "room": "100",
+   "term": "S1",
+   "designation": "ap",
+   "credits": 5,
+   "ag": "c",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "reportedPercent": null,
+   "reportedMark": null,
+   "policy": {
+    "method": "weighted",
+    "categories": [
+     {
+      "name": "Tests",
+      "weight": 60,
+      "dropLowest": 0,
+      "isExtraCredit": false
+     },
+     {
+      "name": "Quizzes",
+      "weight": 25,
+      "dropLowest": 1,
+      "isExtraCredit": false
+     },
+     {
+      "name": "Homework",
+      "weight": 15,
+      "dropLowest": 0,
+      "isExtraCredit": false
+     }
+    ],
+    "scale": [
+     {
+      "letter": "A+",
+      "min": 97
+     },
+     {
+      "letter": "A",
+      "min": 93
+     },
+     {
+      "letter": "A-",
+      "min": 90
+     },
+     {
+      "letter": "B+",
+      "min": 87
+     },
+     {
+      "letter": "B",
+      "min": 83
+     },
+     {
+      "letter": "B-",
+      "min": 80
+     },
+     {
+      "letter": "C+",
+      "min": 77
+     },
+     {
+      "letter": "C",
+      "min": 73
+     },
+     {
+      "letter": "C-",
+      "min": 70
+     },
+     {
+      "letter": "D+",
+      "min": 67
+     },
+     {
+      "letter": "D",
+      "min": 63
+     },
+     {
+      "letter": "D-",
+      "min": 60
+     },
+     {
+      "letter": "F",
+      "min": 0
+     }
+    ],
+    "rounding": {
+     "mode": "round",
+     "decimals": 1
+    },
+    "renormalizeEmptyCategories": true,
+    "missingPolicy": "zero",
+    "latePenalty": {
+     "enabled": false,
+     "perDayPercent": 10,
+     "maxPercent": 50
+    },
+    "curve": {
+     "type": "none",
+     "a": 0,
+     "b": 0
+    },
+    "retakePolicy": "highest",
+    "retakeCap": 100,
+    "periods": [],
+    "maxPercent": null,
+    "standardsAggregation": "mean"
+   },
+   "assignments": [
+    {
+     "id": "demo_a1",
+     "name": "Test 1",
+     "category": "Tests",
+     "date": "2026-09-03",
+     "maxScore": 100,
+     "score": 99.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a2",
+     "name": "Test 2",
+     "category": "Tests",
+     "date": "2026-09-21",
+     "maxScore": 100,
+     "score": 83.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a3",
+     "name": "Test 3",
+     "category": "Tests",
+     "date": "2026-10-09",
+     "maxScore": 100,
+     "score": 98.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a4",
+     "name": "Test 4",
+     "category": "Tests",
+     "date": "2026-10-26",
+     "maxScore": 100,
+     "score": 80.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a5",
+     "name": "Test 5",
+     "category": "Tests",
+     "date": "2026-11-13",
+     "maxScore": 100,
+     "score": 96,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a6",
+     "name": "Test 6",
+     "category": "Tests",
+     "date": "2026-12-01",
+     "maxScore": 100,
+     "score": 84,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a7",
+     "name": "Test 7",
+     "category": "Tests",
+     "date": "2026-12-19",
+     "maxScore": 100,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a8",
+     "name": "Quizze 1",
+     "category": "Quizzes",
+     "date": "2026-09-01",
+     "maxScore": 20,
+     "score": 18.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a9",
+     "name": "Quizze 2",
+     "category": "Quizzes",
+     "date": "2026-09-17",
+     "maxScore": 20,
+     "score": 18,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a10",
+     "name": "Quizze 3",
+     "category": "Quizzes",
+     "date": "2026-10-02",
+     "maxScore": 20,
+     "score": 17,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a11",
+     "name": "Quizze 4",
+     "category": "Quizzes",
+     "date": "2026-10-18",
+     "maxScore": 20,
+     "score": 18,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a12",
+     "name": "Quizze 5",
+     "category": "Quizzes",
+     "date": "2026-11-02",
+     "maxScore": 20,
+     "score": 17,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a13",
+     "name": "Quizze 6",
+     "category": "Quizzes",
+     "date": "2026-11-18",
+     "maxScore": 20,
+     "score": 18.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a14",
+     "name": "Quizze 7",
+     "category": "Quizzes",
+     "date": "2026-12-03",
+     "maxScore": 20,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a15",
+     "name": "Quizze 8",
+     "category": "Quizzes",
+     "date": "2026-12-19",
+     "maxScore": 20,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a16",
+     "name": "Homework 1",
+     "category": "Homework",
+     "date": "2026-08-27",
+     "maxScore": 10,
+     "score": 8.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a17",
+     "name": "Homework 2",
+     "category": "Homework",
+     "date": "2026-09-06",
+     "maxScore": 10,
+     "score": 8,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a18",
+     "name": "Homework 3",
+     "category": "Homework",
+     "date": "2026-09-17",
+     "maxScore": 10,
+     "score": 9,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a19",
+     "name": "Homework 4",
+     "category": "Homework",
+     "date": "2026-09-27",
+     "maxScore": 10,
+     "score": 8.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a20",
+     "name": "Homework 5",
+     "category": "Homework",
+     "date": "2026-10-07",
+     "maxScore": 10,
+     "score": 8.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a21",
+     "name": "Homework 6",
+     "category": "Homework",
+     "date": "2026-10-18",
+     "maxScore": 10,
+     "score": 9.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a22",
+     "name": "Homework 7",
+     "category": "Homework",
+     "date": "2026-10-28",
+     "maxScore": 10,
+     "score": 9,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a23",
+     "name": "Homework 8",
+     "category": "Homework",
+     "date": "2026-11-07",
+     "maxScore": 10,
+     "score": 8.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a24",
+     "name": "Homework 9",
+     "category": "Homework",
+     "date": "2026-11-18",
+     "maxScore": 10,
+     "score": 10,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a25",
+     "name": "Homework 10",
+     "category": "Homework",
+     "date": "2026-11-28",
+     "maxScore": 10,
+     "score": 10,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a26",
+     "name": "Homework 11",
+     "category": "Homework",
+     "date": "2026-12-08",
+     "maxScore": 10,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a27",
+     "name": "Homework 12",
+     "category": "Homework",
+     "date": "2026-12-19",
+     "maxScore": 10,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a28",
+     "name": "Bonus problem set",
+     "category": "Homework",
+     "date": "2026-10-02",
+     "maxScore": 0,
+     "score": 5,
+     "extraCredit": true,
+     "weight": 1,
+     "source": "synthetic"
+    }
+   ],
+   "dataSource": "synthetic"
+  },
+  {
+   "id": "demo_c2",
+   "name": "AP English Language",
+   "courseCode": "ENG430",
+   "teacher": "Okafor",
+   "period": "2",
+   "room": "111",
+   "term": "S1",
+   "designation": "ap",
+   "credits": 5,
+   "ag": "b",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "reportedPercent": null,
+   "reportedMark": null,
+   "policy": {
+    "method": "weighted",
+    "categories": [
+     {
+      "name": "Essays",
+      "weight": 50,
+      "dropLowest": 0,
+      "isExtraCredit": false
+     },
+     {
+      "name": "Reading Checks",
+      "weight": 20,
+      "dropLowest": 0,
+      "isExtraCredit": false
+     },
+     {
+      "name": "Participation",
+      "weight": 10,
+      "dropLowest": 0,
+      "isExtraCredit": false
+     },
+     {
+      "name": "Final Exam",
+      "weight": 20,
+      "dropLowest": 0,
+      "isExtraCredit": false
+     }
+    ],
+    "scale": [
+     {
+      "letter": "A+",
+      "min": 97
+     },
+     {
+      "letter": "A",
+      "min": 93
+     },
+     {
+      "letter": "A-",
+      "min": 90
+     },
+     {
+      "letter": "B+",
+      "min": 87
+     },
+     {
+      "letter": "B",
+      "min": 83
+     },
+     {
+      "letter": "B-",
+      "min": 80
+     },
+     {
+      "letter": "C+",
+      "min": 77
+     },
+     {
+      "letter": "C",
+      "min": 73
+     },
+     {
+      "letter": "C-",
+      "min": 70
+     },
+     {
+      "letter": "D+",
+      "min": 67
+     },
+     {
+      "letter": "D",
+      "min": 63
+     },
+     {
+      "letter": "D-",
+      "min": 60
+     },
+     {
+      "letter": "F",
+      "min": 0
+     }
+    ],
+    "rounding": {
+     "mode": "round",
+     "decimals": 1
+    },
+    "renormalizeEmptyCategories": true,
+    "missingPolicy": "zero",
+    "latePenalty": {
+     "enabled": false,
+     "perDayPercent": 10,
+     "maxPercent": 50
+    },
+    "curve": {
+     "type": "none",
+     "a": 0,
+     "b": 0
+    },
+    "retakePolicy": "highest",
+    "retakeCap": 100,
+    "periods": [],
+    "maxPercent": null,
+    "standardsAggregation": "mean"
+   },
+   "assignments": [
+    {
+     "id": "demo_a29",
+     "name": "Essay 1",
+     "category": "Essays",
+     "date": "2026-09-06",
+     "maxScore": 50,
+     "score": 42,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a30",
+     "name": "Essay 2",
+     "category": "Essays",
+     "date": "2026-09-27",
+     "maxScore": 50,
+     "score": 48.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a31",
+     "name": "Essay 3",
+     "category": "Essays",
+     "date": "2026-10-18",
+     "maxScore": 50,
+     "score": 43.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a32",
+     "name": "Essay 4",
+     "category": "Essays",
+     "date": "2026-11-07",
+     "maxScore": 50,
+     "score": 44,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a33",
+     "name": "Essay 5",
+     "category": "Essays",
+     "date": "2026-11-28",
+     "maxScore": 50,
+     "score": 44,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a34",
+     "name": "Essay 6",
+     "category": "Essays",
+     "date": "2026-12-19",
+     "maxScore": 50,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a35",
+     "name": "Reading Check 1",
+     "category": "Reading Checks",
+     "date": "2026-09-01",
+     "maxScore": 10,
+     "score": 9,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a36",
+     "name": "Reading Check 2",
+     "category": "Reading Checks",
+     "date": "2026-09-17",
+     "maxScore": 10,
+     "score": 9,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a37",
+     "name": "Reading Check 3",
+     "category": "Reading Checks",
+     "date": "2026-10-02",
+     "maxScore": 10,
+     "score": 9,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a38",
+     "name": "Reading Check 4",
+     "category": "Reading Checks",
+     "date": "2026-10-18",
+     "maxScore": 10,
+     "score": 9.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a39",
+     "name": "Reading Check 5",
+     "category": "Reading Checks",
+     "date": "2026-11-02",
+     "maxScore": 10,
+     "score": 9,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a40",
+     "name": "Reading Check 6",
+     "category": "Reading Checks",
+     "date": "2026-11-18",
+     "maxScore": 10,
+     "score": 9.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a41",
+     "name": "Reading Check 7",
+     "category": "Reading Checks",
+     "date": "2026-12-03",
+     "maxScore": 10,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a42",
+     "name": "Reading Check 8",
+     "category": "Reading Checks",
+     "date": "2026-12-19",
+     "maxScore": 10,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a43",
+     "name": "Participation 1",
+     "category": "Participation",
+     "date": "2026-09-10",
+     "maxScore": 10,
+     "score": 8,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a44",
+     "name": "Participation 2",
+     "category": "Participation",
+     "date": "2026-10-05",
+     "maxScore": 10,
+     "score": 10,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a45",
+     "name": "Participation 3",
+     "category": "Participation",
+     "date": "2026-10-30",
+     "maxScore": 10,
+     "score": 9.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a46",
+     "name": "Participation 4",
+     "category": "Participation",
+     "date": "2026-11-24",
+     "maxScore": 10,
+     "score": 7.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a47",
+     "name": "Participation 5",
+     "category": "Participation",
+     "date": "2026-12-19",
+     "maxScore": 10,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a48",
+     "name": "Final Exam",
+     "category": "Final Exam",
+     "date": "2026-12-17",
+     "maxScore": 200,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "weight": 1,
+     "source": "synthetic"
+    }
+   ],
+   "dataSource": "synthetic"
+  },
+  {
+   "id": "demo_c3",
+   "name": "Chemistry Honors",
+   "courseCode": "SCI320",
+   "teacher": "Nguyen",
+   "period": "3",
+   "room": "122",
+   "term": "S1",
+   "designation": "honors",
+   "credits": 5,
+   "ag": "d",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "reportedPercent": null,
+   "reportedMark": null,
+   "policy": {
+    "method": "weighted",
+    "categories": [
+     {
+      "name": "Tests",
+      "weight": 50,
+      "dropLowest": 0,
+      "isExtraCredit": false
+     },
+     {
+      "name": "Labs",
+      "weight": 30,
+      "dropLowest": 0,
+      "isExtraCredit": false
+     },
+     {
+      "name": "Homework",
+      "weight": 20,
+      "dropLowest": 0,
+      "isExtraCredit": false
+     }
+    ],
+    "scale": [
+     {
+      "letter": "A+",
+      "min": 97
+     },
+     {
+      "letter": "A",
+      "min": 93
+     },
+     {
+      "letter": "A-",
+      "min": 90
+     },
+     {
+      "letter": "B+",
+      "min": 87
+     },
+     {
+      "letter": "B",
+      "min": 83
+     },
+     {
+      "letter": "B-",
+      "min": 80
+     },
+     {
+      "letter": "C+",
+      "min": 77
+     },
+     {
+      "letter": "C",
+      "min": 73
+     },
+     {
+      "letter": "C-",
+      "min": 70
+     },
+     {
+      "letter": "D+",
+      "min": 67
+     },
+     {
+      "letter": "D",
+      "min": 63
+     },
+     {
+      "letter": "D-",
+      "min": 60
+     },
+     {
+      "letter": "F",
+      "min": 0
+     }
+    ],
+    "rounding": {
+     "mode": "round",
+     "decimals": 1
+    },
+    "renormalizeEmptyCategories": true,
+    "missingPolicy": "zero",
+    "latePenalty": {
+     "enabled": false,
+     "perDayPercent": 10,
+     "maxPercent": 50
+    },
+    "curve": {
+     "type": "none",
+     "a": 0,
+     "b": 0
+    },
+    "retakePolicy": "highest",
+    "retakeCap": 100,
+    "periods": [],
+    "maxPercent": null,
+    "standardsAggregation": "mean"
+   },
+   "assignments": [
+    {
+     "id": "demo_a49",
+     "name": "Test 1",
+     "category": "Tests",
+     "date": "2026-09-03",
+     "maxScore": 100,
+     "score": 66,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a50",
+     "name": "Test 2",
+     "category": "Tests",
+     "date": "2026-09-21",
+     "maxScore": 100,
+     "score": 91.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a51",
+     "name": "Test 3",
+     "category": "Tests",
+     "date": "2026-10-09",
+     "maxScore": 100,
+     "score": 102,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a52",
+     "name": "Test 4",
+     "category": "Tests",
+     "date": "2026-10-26",
+     "maxScore": 100,
+     "score": 86,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a53",
+     "name": "Test 5",
+     "category": "Tests",
+     "date": "2026-11-13",
+     "maxScore": 100,
+     "score": 99,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a54",
+     "name": "Test 6",
+     "category": "Tests",
+     "date": "2026-12-01",
+     "maxScore": 100,
+     "score": 95.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a55",
+     "name": "Test 7",
+     "category": "Tests",
+     "date": "2026-12-19",
+     "maxScore": 100,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a56",
+     "name": "Lab 1",
+     "category": "Labs",
+     "date": "2026-08-30",
+     "maxScore": 25,
+     "score": 19,
+     "missing": false,
+     "excused": true,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a57",
+     "name": "Lab 2",
+     "category": "Labs",
+     "date": "2026-09-13",
+     "maxScore": 25,
+     "score": 19,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a58",
+     "name": "Lab 3",
+     "category": "Labs",
+     "date": "2026-09-27",
+     "maxScore": 25,
+     "score": 22,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a59",
+     "name": "Lab 4",
+     "category": "Labs",
+     "date": "2026-10-11",
+     "maxScore": 25,
+     "score": 21.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a60",
+     "name": "Lab 5",
+     "category": "Labs",
+     "date": "2026-10-24",
+     "maxScore": 25,
+     "score": 18,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a61",
+     "name": "Lab 6",
+     "category": "Labs",
+     "date": "2026-11-07",
+     "maxScore": 25,
+     "score": 21,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a62",
+     "name": "Lab 7",
+     "category": "Labs",
+     "date": "2026-11-21",
+     "maxScore": 25,
+     "score": 21,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a63",
+     "name": "Lab 8",
+     "category": "Labs",
+     "date": "2026-12-05",
+     "maxScore": 25,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a64",
+     "name": "Lab 9",
+     "category": "Labs",
+     "date": "2026-12-19",
+     "maxScore": 25,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a65",
+     "name": "Homework 1",
+     "category": "Homework",
+     "date": "2026-08-27",
+     "maxScore": 10,
+     "score": 9,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a66",
+     "name": "Homework 2",
+     "category": "Homework",
+     "date": "2026-09-06",
+     "maxScore": 10,
+     "score": 8,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a67",
+     "name": "Homework 3",
+     "category": "Homework",
+     "date": "2026-09-17",
+     "maxScore": 10,
+     "score": 7.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a68",
+     "name": "Homework 4",
+     "category": "Homework",
+     "date": "2026-09-27",
+     "maxScore": 10,
+     "score": 8,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a69",
+     "name": "Homework 5",
+     "category": "Homework",
+     "date": "2026-10-07",
+     "maxScore": 10,
+     "score": 8.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a70",
+     "name": "Homework 6",
+     "category": "Homework",
+     "date": "2026-10-18",
+     "maxScore": 10,
+     "score": 8.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a71",
+     "name": "Homework 7",
+     "category": "Homework",
+     "date": "2026-10-28",
+     "maxScore": 10,
+     "score": 7.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a72",
+     "name": "Homework 8",
+     "category": "Homework",
+     "date": "2026-11-07",
+     "maxScore": 10,
+     "score": 10,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a73",
+     "name": "Homework 9",
+     "category": "Homework",
+     "date": "2026-11-18",
+     "maxScore": 10,
+     "score": 9,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a74",
+     "name": "Homework 10",
+     "category": "Homework",
+     "date": "2026-11-28",
+     "maxScore": 10,
+     "score": 8.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a75",
+     "name": "Homework 11",
+     "category": "Homework",
+     "date": "2026-12-08",
+     "maxScore": 10,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a76",
+     "name": "Homework 12",
+     "category": "Homework",
+     "date": "2026-12-19",
+     "maxScore": 10,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    }
+   ],
+   "dataSource": "synthetic"
+  },
+  {
+   "id": "demo_c4",
+   "name": "US History",
+   "courseCode": "SOC300",
+   "teacher": "Feldman",
+   "period": "4",
+   "room": "133",
+   "term": "S1",
+   "designation": "standard",
+   "credits": 5,
+   "ag": "a",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "reportedPercent": null,
+   "reportedMark": null,
+   "policy": {
+    "method": "points",
+    "categories": [
+     {
+      "name": "Tests",
+      "weight": 0,
+      "dropLowest": 0,
+      "isExtraCredit": false
+     },
+     {
+      "name": "Projects",
+      "weight": 0,
+      "dropLowest": 0,
+      "isExtraCredit": false
+     },
+     {
+      "name": "Classwork",
+      "weight": 0,
+      "dropLowest": 0,
+      "isExtraCredit": false
+     }
+    ],
+    "scale": [
+     {
+      "letter": "A+",
+      "min": 97
+     },
+     {
+      "letter": "A",
+      "min": 93
+     },
+     {
+      "letter": "A-",
+      "min": 90
+     },
+     {
+      "letter": "B+",
+      "min": 87
+     },
+     {
+      "letter": "B",
+      "min": 83
+     },
+     {
+      "letter": "B-",
+      "min": 80
+     },
+     {
+      "letter": "C+",
+      "min": 77
+     },
+     {
+      "letter": "C",
+      "min": 73
+     },
+     {
+      "letter": "C-",
+      "min": 70
+     },
+     {
+      "letter": "D+",
+      "min": 67
+     },
+     {
+      "letter": "D",
+      "min": 63
+     },
+     {
+      "letter": "D-",
+      "min": 60
+     },
+     {
+      "letter": "F",
+      "min": 0
+     }
+    ],
+    "rounding": {
+     "mode": "round",
+     "decimals": 1
+    },
+    "renormalizeEmptyCategories": true,
+    "missingPolicy": "zero",
+    "latePenalty": {
+     "enabled": false,
+     "perDayPercent": 10,
+     "maxPercent": 50
+    },
+    "curve": {
+     "type": "none",
+     "a": 0,
+     "b": 0
+    },
+    "retakePolicy": "highest",
+    "retakeCap": 100,
+    "periods": [],
+    "maxPercent": null,
+    "standardsAggregation": "mean"
+   },
+   "assignments": [
+    {
+     "id": "demo_a77",
+     "name": "Test 1",
+     "category": "Tests",
+     "date": "2026-09-03",
+     "maxScore": 100,
+     "score": 93.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a78",
+     "name": "Test 2",
+     "category": "Tests",
+     "date": "2026-09-21",
+     "maxScore": 100,
+     "score": 85,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a79",
+     "name": "Test 3",
+     "category": "Tests",
+     "date": "2026-10-09",
+     "maxScore": 100,
+     "score": 96,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a80",
+     "name": "Test 4",
+     "category": "Tests",
+     "date": "2026-10-26",
+     "maxScore": 100,
+     "score": 87,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a81",
+     "name": "Test 5",
+     "category": "Tests",
+     "date": "2026-11-13",
+     "maxScore": 100,
+     "score": 92,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a82",
+     "name": "Test 6",
+     "category": "Tests",
+     "date": "2026-12-01",
+     "maxScore": 100,
+     "score": 83.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a83",
+     "name": "Test 7",
+     "category": "Tests",
+     "date": "2026-12-19",
+     "maxScore": 100,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a84",
+     "name": "Project 1",
+     "category": "Projects",
+     "date": "2026-09-06",
+     "maxScore": 100,
+     "score": 94,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a85",
+     "name": "Project 2",
+     "category": "Projects",
+     "date": "2026-09-27",
+     "maxScore": 100,
+     "score": 91,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a86",
+     "name": "Project 3",
+     "category": "Projects",
+     "date": "2026-10-18",
+     "maxScore": 100,
+     "score": 102,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a87",
+     "name": "Project 4",
+     "category": "Projects",
+     "date": "2026-11-07",
+     "maxScore": 100,
+     "score": 97.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a88",
+     "name": "Project 5",
+     "category": "Projects",
+     "date": "2026-11-28",
+     "maxScore": 100,
+     "score": 85,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a89",
+     "name": "Project 6",
+     "category": "Projects",
+     "date": "2026-12-19",
+     "maxScore": 100,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a90",
+     "name": "Classwork 1",
+     "category": "Classwork",
+     "date": "2026-08-29",
+     "maxScore": 10,
+     "score": 9.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a91",
+     "name": "Classwork 2",
+     "category": "Classwork",
+     "date": "2026-09-10",
+     "maxScore": 10,
+     "score": 9.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a92",
+     "name": "Classwork 3",
+     "category": "Classwork",
+     "date": "2026-09-23",
+     "maxScore": 10,
+     "score": 8.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a93",
+     "name": "Classwork 4",
+     "category": "Classwork",
+     "date": "2026-10-05",
+     "maxScore": 10,
+     "score": 9.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a94",
+     "name": "Classwork 5",
+     "category": "Classwork",
+     "date": "2026-10-18",
+     "maxScore": 10,
+     "score": 9.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a95",
+     "name": "Classwork 6",
+     "category": "Classwork",
+     "date": "2026-10-30",
+     "maxScore": 10,
+     "score": 9,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a96",
+     "name": "Classwork 7",
+     "category": "Classwork",
+     "date": "2026-11-11",
+     "maxScore": 10,
+     "score": 9,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a97",
+     "name": "Classwork 8",
+     "category": "Classwork",
+     "date": "2026-11-24",
+     "maxScore": 10,
+     "score": 9.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a98",
+     "name": "Classwork 9",
+     "category": "Classwork",
+     "date": "2026-12-06",
+     "maxScore": 10,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a99",
+     "name": "Classwork 10",
+     "category": "Classwork",
+     "date": "2026-12-19",
+     "maxScore": 10,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    }
+   ],
+   "dataSource": "synthetic"
+  },
+  {
+   "id": "demo_c5",
+   "name": "Spanish 3",
+   "courseCode": "WL303",
+   "teacher": "Castillo",
+   "period": "5",
+   "room": "144",
+   "term": "S1",
+   "designation": "standard",
+   "credits": 5,
+   "ag": "e",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "reportedPercent": null,
+   "reportedMark": null,
+   "policy": {
+    "method": "weighted",
+    "categories": [
+     {
+      "name": "Assessments",
+      "weight": 70,
+      "dropLowest": 0,
+      "isExtraCredit": false
+     },
+     {
+      "name": "Practice",
+      "weight": 30,
+      "dropLowest": 0,
+      "isExtraCredit": false
+     }
+    ],
+    "scale": [
+     {
+      "letter": "A+",
+      "min": 97
+     },
+     {
+      "letter": "A",
+      "min": 93
+     },
+     {
+      "letter": "A-",
+      "min": 90
+     },
+     {
+      "letter": "B+",
+      "min": 87
+     },
+     {
+      "letter": "B",
+      "min": 83
+     },
+     {
+      "letter": "B-",
+      "min": 80
+     },
+     {
+      "letter": "C+",
+      "min": 77
+     },
+     {
+      "letter": "C",
+      "min": 73
+     },
+     {
+      "letter": "C-",
+      "min": 70
+     },
+     {
+      "letter": "D+",
+      "min": 67
+     },
+     {
+      "letter": "D",
+      "min": 63
+     },
+     {
+      "letter": "D-",
+      "min": 60
+     },
+     {
+      "letter": "F",
+      "min": 0
+     }
+    ],
+    "rounding": {
+     "mode": "round",
+     "decimals": 1
+    },
+    "renormalizeEmptyCategories": true,
+    "missingPolicy": "zero",
+    "latePenalty": {
+     "enabled": false,
+     "perDayPercent": 10,
+     "maxPercent": 50
+    },
+    "curve": {
+     "type": "none",
+     "a": 0,
+     "b": 0
+    },
+    "retakePolicy": "highest",
+    "retakeCap": 100,
+    "periods": [],
+    "maxPercent": null,
+    "standardsAggregation": "mean"
+   },
+   "assignments": [
+    {
+     "id": "demo_a100",
+     "name": "Assessment 1",
+     "category": "Assessments",
+     "date": "2026-09-03",
+     "maxScore": 50,
+     "score": 43,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a101",
+     "name": "Assessment 2",
+     "category": "Assessments",
+     "date": "2026-09-21",
+     "maxScore": 50,
+     "score": 44,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a102",
+     "name": "Assessment 3",
+     "category": "Assessments",
+     "date": "2026-10-09",
+     "maxScore": 50,
+     "score": 48.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a103",
+     "name": "Assessment 4",
+     "category": "Assessments",
+     "date": "2026-10-27",
+     "maxScore": 50,
+     "score": 49,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a104",
+     "name": "Assessment 5",
+     "category": "Assessments",
+     "date": "2026-11-13",
+     "maxScore": 50,
+     "score": 51,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a105",
+     "name": "Assessment 6",
+     "category": "Assessments",
+     "date": "2026-12-01",
+     "maxScore": 50,
+     "score": 46,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a106",
+     "name": "Assessment 7",
+     "category": "Assessments",
+     "date": "2026-12-19",
+     "maxScore": 50,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a107",
+     "name": "Practice 1",
+     "category": "Practice",
+     "date": "2026-08-28",
+     "maxScore": 10,
+     "score": 9,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a108",
+     "name": "Practice 2",
+     "category": "Practice",
+     "date": "2026-09-08",
+     "maxScore": 10,
+     "score": 8.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a109",
+     "name": "Practice 3",
+     "category": "Practice",
+     "date": "2026-09-19",
+     "maxScore": 10,
+     "score": 9,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a110",
+     "name": "Practice 4",
+     "category": "Practice",
+     "date": "2026-10-01",
+     "maxScore": 10,
+     "score": 8.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a111",
+     "name": "Practice 5",
+     "category": "Practice",
+     "date": "2026-10-12",
+     "maxScore": 10,
+     "score": 8.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a112",
+     "name": "Practice 6",
+     "category": "Practice",
+     "date": "2026-10-23",
+     "maxScore": 10,
+     "score": 9.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a113",
+     "name": "Practice 7",
+     "category": "Practice",
+     "date": "2026-11-04",
+     "maxScore": 10,
+     "score": 7.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a114",
+     "name": "Practice 8",
+     "category": "Practice",
+     "date": "2026-11-15",
+     "maxScore": 10,
+     "score": 8.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a115",
+     "name": "Practice 9",
+     "category": "Practice",
+     "date": "2026-11-26",
+     "maxScore": 10,
+     "score": 10,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a116",
+     "name": "Practice 10",
+     "category": "Practice",
+     "date": "2026-12-07",
+     "maxScore": 10,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a117",
+     "name": "Practice 11",
+     "category": "Practice",
+     "date": "2026-12-19",
+     "maxScore": 10,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    }
+   ],
+   "dataSource": "synthetic"
+  },
+  {
+   "id": "demo_c6",
+   "name": "Computer Science Principles",
+   "courseCode": "CTE210",
+   "teacher": "Patel",
+   "period": "6",
+   "room": "155",
+   "term": "S1",
+   "designation": "standard",
+   "credits": 5,
+   "ag": "g",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "reportedPercent": null,
+   "reportedMark": null,
+   "policy": {
+    "method": "points",
+    "categories": [
+     {
+      "name": "Projects",
+      "weight": 0,
+      "dropLowest": 0,
+      "isExtraCredit": false
+     },
+     {
+      "name": "Labs",
+      "weight": 0,
+      "dropLowest": 0,
+      "isExtraCredit": false
+     },
+     {
+      "name": "Quizzes",
+      "weight": 0,
+      "dropLowest": 0,
+      "isExtraCredit": false
+     }
+    ],
+    "scale": [
+     {
+      "letter": "A+",
+      "min": 97
+     },
+     {
+      "letter": "A",
+      "min": 93
+     },
+     {
+      "letter": "A-",
+      "min": 90
+     },
+     {
+      "letter": "B+",
+      "min": 87
+     },
+     {
+      "letter": "B",
+      "min": 83
+     },
+     {
+      "letter": "B-",
+      "min": 80
+     },
+     {
+      "letter": "C+",
+      "min": 77
+     },
+     {
+      "letter": "C",
+      "min": 73
+     },
+     {
+      "letter": "C-",
+      "min": 70
+     },
+     {
+      "letter": "D+",
+      "min": 67
+     },
+     {
+      "letter": "D",
+      "min": 63
+     },
+     {
+      "letter": "D-",
+      "min": 60
+     },
+     {
+      "letter": "F",
+      "min": 0
+     }
+    ],
+    "rounding": {
+     "mode": "round",
+     "decimals": 1
+    },
+    "renormalizeEmptyCategories": true,
+    "missingPolicy": "zero",
+    "latePenalty": {
+     "enabled": false,
+     "perDayPercent": 10,
+     "maxPercent": 50
+    },
+    "curve": {
+     "type": "none",
+     "a": 0,
+     "b": 0
+    },
+    "retakePolicy": "highest",
+    "retakeCap": 100,
+    "periods": [],
+    "maxPercent": null,
+    "standardsAggregation": "mean"
+   },
+   "assignments": [
+    {
+     "id": "demo_a118",
+     "name": "Project 1",
+     "category": "Projects",
+     "date": "2026-09-06",
+     "maxScore": 100,
+     "score": 92,
+     "missing": false,
+     "excused": true,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a119",
+     "name": "Project 2",
+     "category": "Projects",
+     "date": "2026-09-27",
+     "maxScore": 100,
+     "score": 99.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a120",
+     "name": "Project 3",
+     "category": "Projects",
+     "date": "2026-10-18",
+     "maxScore": 100,
+     "score": 97.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a121",
+     "name": "Project 4",
+     "category": "Projects",
+     "date": "2026-11-07",
+     "maxScore": 100,
+     "score": 92.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a122",
+     "name": "Project 5",
+     "category": "Projects",
+     "date": "2026-11-28",
+     "maxScore": 100,
+     "score": 101.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a123",
+     "name": "Project 6",
+     "category": "Projects",
+     "date": "2026-12-19",
+     "maxScore": 100,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a124",
+     "name": "Lab 1",
+     "category": "Labs",
+     "date": "2026-08-30",
+     "maxScore": 25,
+     "score": 24,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a125",
+     "name": "Lab 2",
+     "category": "Labs",
+     "date": "2026-09-13",
+     "maxScore": 25,
+     "score": 23,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a126",
+     "name": "Lab 3",
+     "category": "Labs",
+     "date": "2026-09-27",
+     "maxScore": 25,
+     "score": 23.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a127",
+     "name": "Lab 4",
+     "category": "Labs",
+     "date": "2026-10-11",
+     "maxScore": 25,
+     "score": 22,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a128",
+     "name": "Lab 5",
+     "category": "Labs",
+     "date": "2026-10-25",
+     "maxScore": 25,
+     "score": 22,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a129",
+     "name": "Lab 6",
+     "category": "Labs",
+     "date": "2026-11-07",
+     "maxScore": 25,
+     "score": 24.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a130",
+     "name": "Lab 7",
+     "category": "Labs",
+     "date": "2026-11-21",
+     "maxScore": 25,
+     "score": 24.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a131",
+     "name": "Lab 8",
+     "category": "Labs",
+     "date": "2026-12-05",
+     "maxScore": 25,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a132",
+     "name": "Lab 9",
+     "category": "Labs",
+     "date": "2026-12-19",
+     "maxScore": 25,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a133",
+     "name": "Quizze 1",
+     "category": "Quizzes",
+     "date": "2026-09-01",
+     "maxScore": 20,
+     "score": 18.5,
+     "missing": false,
+     "excused": true,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a134",
+     "name": "Quizze 2",
+     "category": "Quizzes",
+     "date": "2026-09-17",
+     "maxScore": 20,
+     "score": 20,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a135",
+     "name": "Quizze 3",
+     "category": "Quizzes",
+     "date": "2026-10-02",
+     "maxScore": 20,
+     "score": 19,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a136",
+     "name": "Quizze 4",
+     "category": "Quizzes",
+     "date": "2026-10-18",
+     "maxScore": 20,
+     "score": 19,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a137",
+     "name": "Quizze 5",
+     "category": "Quizzes",
+     "date": "2026-11-02",
+     "maxScore": 20,
+     "score": 19.5,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a138",
+     "name": "Quizze 6",
+     "category": "Quizzes",
+     "date": "2026-11-18",
+     "maxScore": 20,
+     "score": 20,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a139",
+     "name": "Quizze 7",
+     "category": "Quizzes",
+     "date": "2026-12-03",
+     "maxScore": 20,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    },
+    {
+     "id": "demo_a140",
+     "name": "Quizze 8",
+     "category": "Quizzes",
+     "date": "2026-12-19",
+     "maxScore": 20,
+     "score": null,
+     "missing": false,
+     "excused": false,
+     "late": false,
+     "extraCredit": false,
+     "weight": 1,
+     "description": "Synthetic assignment",
+     "source": "synthetic"
+    }
+   ],
+   "dataSource": "synthetic"
+  }
+ ],
+ "transcript": [
+  {
+   "id": "demo_t_ENG100_S1_9",
+   "year": "2024-25",
+   "gradeLevel": 9,
+   "term": "S1",
+   "courseName": "English 9",
+   "courseCode": "ENG100",
+   "mark": "A",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": "b",
+   "requirement": "english",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_MATH200_S1_9",
+   "year": "2024-25",
+   "gradeLevel": 9,
+   "term": "S1",
+   "courseName": "Integrated Math 2",
+   "courseCode": "MATH200",
+   "mark": "A",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": "c",
+   "requirement": "math",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_SCI100_S1_9",
+   "year": "2024-25",
+   "gradeLevel": 9,
+   "term": "S1",
+   "courseName": "Biology",
+   "courseCode": "SCI100",
+   "mark": "B+",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": "d",
+   "requirement": "science",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_WL301_S1_9",
+   "year": "2024-25",
+   "gradeLevel": 9,
+   "term": "S1",
+   "courseName": "Spanish 1",
+   "courseCode": "WL301",
+   "mark": "A",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": "e",
+   "requirement": "world",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_PE100_S1_9",
+   "year": "2024-25",
+   "gradeLevel": 9,
+   "term": "S1",
+   "courseName": "PE 9",
+   "courseCode": "PE100",
+   "mark": "A",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": null,
+   "requirement": "pe",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_ART100_S1_9",
+   "year": "2024-25",
+   "gradeLevel": 9,
+   "term": "S1",
+   "courseName": "Intro to Art",
+   "courseCode": "ART100",
+   "mark": "A",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": "f",
+   "requirement": "elective",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_ENG210_S1_10",
+   "year": "2025-26",
+   "gradeLevel": 10,
+   "term": "S1",
+   "courseName": "English 10 Honors",
+   "courseCode": "ENG210",
+   "mark": "A-",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "honors",
+   "ag": "b",
+   "requirement": "english",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_MATH330_S1_10",
+   "year": "2025-26",
+   "gradeLevel": 10,
+   "term": "S1",
+   "courseName": "Precalculus Honors",
+   "courseCode": "MATH330",
+   "mark": "B+",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "honors",
+   "ag": "c",
+   "requirement": "math",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_SOC250_S1_10",
+   "year": "2025-26",
+   "gradeLevel": 10,
+   "term": "S1",
+   "courseName": "AP World History",
+   "courseCode": "SOC250",
+   "mark": "A",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "ap",
+   "ag": "a",
+   "requirement": "social",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_SCI210_S1_10",
+   "year": "2025-26",
+   "gradeLevel": 10,
+   "term": "S1",
+   "courseName": "Physics",
+   "courseCode": "SCI210",
+   "mark": "A",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": "d",
+   "requirement": "science",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_WL302_S1_10",
+   "year": "2025-26",
+   "gradeLevel": 10,
+   "term": "S1",
+   "courseName": "Spanish 2",
+   "courseCode": "WL302",
+   "mark": "A",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": "e",
+   "requirement": "world",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_PE200_S1_10",
+   "year": "2025-26",
+   "gradeLevel": 10,
+   "term": "S1",
+   "courseName": "PE 10",
+   "courseCode": "PE200",
+   "mark": "A",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": null,
+   "requirement": "pe",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_ENG100_S2_9",
+   "year": "2024-25",
+   "gradeLevel": 9,
+   "term": "S2",
+   "courseName": "English 9",
+   "courseCode": "ENG100",
+   "mark": "A-",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": "b",
+   "requirement": "english",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_MATH200_S2_9",
+   "year": "2024-25",
+   "gradeLevel": 9,
+   "term": "S2",
+   "courseName": "Integrated Math 2",
+   "courseCode": "MATH200",
+   "mark": "A",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": "c",
+   "requirement": "math",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_SCI100_S2_9",
+   "year": "2024-25",
+   "gradeLevel": 9,
+   "term": "S2",
+   "courseName": "Biology",
+   "courseCode": "SCI100",
+   "mark": "A-",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": "d",
+   "requirement": "science",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_WL301_S2_9",
+   "year": "2024-25",
+   "gradeLevel": 9,
+   "term": "S2",
+   "courseName": "Spanish 1",
+   "courseCode": "WL301",
+   "mark": "A",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": "e",
+   "requirement": "world",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_PE100_S2_9",
+   "year": "2024-25",
+   "gradeLevel": 9,
+   "term": "S2",
+   "courseName": "PE 9",
+   "courseCode": "PE100",
+   "mark": "A",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": null,
+   "requirement": "pe",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_ART100_S2_9",
+   "year": "2024-25",
+   "gradeLevel": 9,
+   "term": "S2",
+   "courseName": "Intro to Art",
+   "courseCode": "ART100",
+   "mark": "A",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": "f",
+   "requirement": "elective",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_ENG210_S2_10",
+   "year": "2025-26",
+   "gradeLevel": 10,
+   "term": "S2",
+   "courseName": "English 10 Honors",
+   "courseCode": "ENG210",
+   "mark": "A",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "honors",
+   "ag": "b",
+   "requirement": "english",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_MATH330_S2_10",
+   "year": "2025-26",
+   "gradeLevel": 10,
+   "term": "S2",
+   "courseName": "Precalculus Honors",
+   "courseCode": "MATH330",
+   "mark": "A-",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "honors",
+   "ag": "c",
+   "requirement": "math",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_SOC250_S2_10",
+   "year": "2025-26",
+   "gradeLevel": 10,
+   "term": "S2",
+   "courseName": "AP World History",
+   "courseCode": "SOC250",
+   "mark": "B+",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "ap",
+   "ag": "a",
+   "requirement": "social",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_SCI210_S2_10",
+   "year": "2025-26",
+   "gradeLevel": 10,
+   "term": "S2",
+   "courseName": "Physics",
+   "courseCode": "SCI210",
+   "mark": "A",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": "d",
+   "requirement": "science",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_WL302_S2_10",
+   "year": "2025-26",
+   "gradeLevel": 10,
+   "term": "S2",
+   "courseName": "Spanish 2",
+   "courseCode": "WL302",
+   "mark": "A",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": "e",
+   "requirement": "world",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_t_PE200_S2_10",
+   "year": "2025-26",
+   "gradeLevel": 10,
+   "term": "S2",
+   "courseName": "PE 10",
+   "courseCode": "PE200",
+   "mark": "A",
+   "credits": 5,
+   "creditsAttempted": 5,
+   "level": "standard",
+   "ag": null,
+   "requirement": "pe",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "source": "synthetic"
+  }
+ ],
+ "catalog": [
+  {
+   "id": "demo_cat_ENG100",
+   "code": "ENG100",
+   "name": "English 9",
+   "department": "English",
+   "level": "standard",
+   "gradeLevels": [
+    9
+   ],
+   "prerequisites": [],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "ag": "b",
+   "requirement": "english",
+   "workloadHours": 3,
+   "difficulty": 2.5,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_16e4qv",
+     "period": "1",
+     "term": "Y",
+     "days": "all",
+     "teacher": null,
+     "capacity": null,
+     "seatsRemaining": null
+    },
+    {
+     "id": "sec_98m7t",
+     "period": "3",
+     "term": "Y",
+     "days": "all",
+     "teacher": null,
+     "capacity": null,
+     "seatsRemaining": null
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_ENG210",
+   "code": "ENG210",
+   "name": "English 10 Honors",
+   "department": "English",
+   "level": "honors",
+   "gradeLevels": [
+    10
+   ],
+   "prerequisites": [
+    [
+     "ENG100"
+    ]
+   ],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "ag": "b",
+   "requirement": "english",
+   "workloadHours": 4.5,
+   "difficulty": 3.5,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_1o5p31",
+     "period": "2",
+     "term": "Y",
+     "days": "all",
+     "teacher": null,
+     "capacity": null,
+     "seatsRemaining": null
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_ENG430",
+   "code": "ENG430",
+   "name": "AP English Language",
+   "department": "English",
+   "level": "ap",
+   "gradeLevels": [
+    11,
+    12
+   ],
+   "prerequisites": [
+    [
+     "ENG210",
+     "ENG200"
+    ]
+   ],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "ag": "b",
+   "requirement": "english",
+   "workloadHours": 6,
+   "difficulty": 4,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_fp0jim",
+     "period": "2",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Okafor",
+     "capacity": 36,
+     "seatsRemaining": 4
+    },
+    {
+     "id": "sec_bome0i",
+     "period": "5",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Okafor",
+     "capacity": 36,
+     "seatsRemaining": 0
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_ENG440",
+   "code": "ENG440",
+   "name": "AP English Literature",
+   "department": "English",
+   "level": "ap",
+   "gradeLevels": [
+    12
+   ],
+   "prerequisites": [
+    [
+     "ENG430",
+     "ENG300"
+    ]
+   ],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "ag": "b",
+   "requirement": "english",
+   "workloadHours": 6,
+   "difficulty": 4,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_efabg1",
+     "period": "1",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Okafor",
+     "capacity": 36,
+     "seatsRemaining": 6
+    },
+    {
+     "id": "sec_gc94uh",
+     "period": "4",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Lee",
+     "capacity": 36,
+     "seatsRemaining": 2
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_ENG400",
+   "code": "ENG400",
+   "name": "English 12 / ERWC",
+   "department": "English",
+   "level": "standard",
+   "gradeLevels": [
+    12
+   ],
+   "prerequisites": [],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "ag": "b",
+   "requirement": "english",
+   "workloadHours": 3,
+   "difficulty": 2.5,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_8ysy0h",
+     "period": "3",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Lee",
+     "capacity": null,
+     "seatsRemaining": null
+    },
+    {
+     "id": "sec_43wryu",
+     "period": "6",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Lee",
+     "capacity": null,
+     "seatsRemaining": null
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_MATH200",
+   "code": "MATH200",
+   "name": "Integrated Math 2",
+   "department": "Mathematics",
+   "level": "standard",
+   "gradeLevels": [
+    9,
+    10
+   ],
+   "prerequisites": [],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "ag": "c",
+   "requirement": "math",
+   "workloadHours": 3,
+   "difficulty": 2.5,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_d90fhd",
+     "period": "1",
+     "term": "Y",
+     "days": "all",
+     "teacher": null,
+     "capacity": null,
+     "seatsRemaining": null
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_MATH330",
+   "code": "MATH330",
+   "name": "Precalculus Honors",
+   "department": "Mathematics",
+   "level": "honors",
+   "gradeLevels": [
+    10,
+    11
+   ],
+   "prerequisites": [
+    [
+     "MATH200"
+    ]
+   ],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "ag": "c",
+   "requirement": "math",
+   "workloadHours": 4.5,
+   "difficulty": 3.5,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_ayoz6m",
+     "period": "4",
+     "term": "Y",
+     "days": "all",
+     "teacher": null,
+     "capacity": null,
+     "seatsRemaining": null
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_MATH510",
+   "code": "MATH510",
+   "name": "AP Calculus BC",
+   "department": "Mathematics",
+   "level": "ap",
+   "gradeLevels": [
+    11,
+    12
+   ],
+   "prerequisites": [
+    [
+     "MATH330"
+    ]
+   ],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "ag": "c",
+   "requirement": "math",
+   "workloadHours": 6,
+   "difficulty": 4,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_1cgu2s",
+     "period": "1",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Ramirez",
+     "capacity": 36,
+     "seatsRemaining": 3
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_MATH600",
+   "code": "MATH600",
+   "name": "Multivariable Calculus (DE)",
+   "department": "Mathematics",
+   "level": "de",
+   "gradeLevels": [
+    12
+   ],
+   "prerequisites": [
+    [
+     "MATH510"
+    ]
+   ],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "ag": "c",
+   "requirement": "math",
+   "workloadHours": 7,
+   "difficulty": 5,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_cvuyr8",
+     "period": "0",
+     "term": "Y",
+     "days": "all",
+     "teacher": "College faculty",
+     "capacity": null,
+     "seatsRemaining": null
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_MATH450",
+   "code": "MATH450",
+   "name": "AP Statistics",
+   "department": "Mathematics",
+   "level": "ap",
+   "gradeLevels": [
+    11,
+    12
+   ],
+   "prerequisites": [
+    [
+     "MATH330",
+     "MATH300"
+    ]
+   ],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "ag": "c",
+   "requirement": "math",
+   "workloadHours": 6,
+   "difficulty": 4,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_dxtya4",
+     "period": "3",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Kim",
+     "capacity": 36,
+     "seatsRemaining": 8
+    },
+    {
+     "id": "sec_5t5vb2",
+     "period": "6",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Kim",
+     "capacity": 36,
+     "seatsRemaining": 1
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_SCI320",
+   "code": "SCI320",
+   "name": "Chemistry Honors",
+   "department": "Science",
+   "level": "honors",
+   "gradeLevels": [
+    10,
+    11
+   ],
+   "prerequisites": [
+    [
+     "MATH200"
+    ]
+   ],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "ag": "d",
+   "requirement": "science",
+   "workloadHours": 4.5,
+   "difficulty": 3.5,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_emep04",
+     "period": "3",
+     "term": "Y",
+     "days": "all",
+     "teacher": null,
+     "capacity": null,
+     "seatsRemaining": null
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_SCI450",
+   "code": "SCI450",
+   "name": "AP Physics C: Mechanics",
+   "department": "Science",
+   "level": "ap",
+   "gradeLevels": [
+    12
+   ],
+   "prerequisites": [
+    [
+     "MATH510"
+    ]
+   ],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "ag": "d",
+   "requirement": "science",
+   "workloadHours": 6,
+   "difficulty": 4,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_7vs40b",
+     "period": "5",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Ortiz",
+     "capacity": 36,
+     "seatsRemaining": 5
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_SCI460",
+   "code": "SCI460",
+   "name": "AP Biology",
+   "department": "Science",
+   "level": "ap",
+   "gradeLevels": [
+    11,
+    12
+   ],
+   "prerequisites": [
+    [
+     "SCI100"
+    ],
+    [
+     "SCI320",
+     "SCI300"
+    ]
+   ],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "ag": "d",
+   "requirement": "science",
+   "workloadHours": 6,
+   "difficulty": 4,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_dzd2q4",
+     "period": "2",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Hale",
+     "capacity": 36,
+     "seatsRemaining": 7
+    },
+    {
+     "id": "sec_3yltef",
+     "period": "4",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Hale",
+     "capacity": null,
+     "seatsRemaining": null
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_SCI470",
+   "code": "SCI470",
+   "name": "AP Chemistry",
+   "department": "Science",
+   "level": "ap",
+   "gradeLevels": [
+    11,
+    12
+   ],
+   "prerequisites": [
+    [
+     "SCI320"
+    ]
+   ],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "ag": "d",
+   "requirement": "science",
+   "workloadHours": 6,
+   "difficulty": 4,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_blohf7",
+     "period": "4",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Nguyen",
+     "capacity": 36,
+     "seatsRemaining": 0
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_SOC300",
+   "code": "SOC300",
+   "name": "US History",
+   "department": "Social Science",
+   "level": "standard",
+   "gradeLevels": [
+    11
+   ],
+   "prerequisites": [],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "ag": "a",
+   "requirement": "social",
+   "workloadHours": 3,
+   "difficulty": 2.5,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_pz93n",
+     "period": "4",
+     "term": "Y",
+     "days": "all",
+     "teacher": null,
+     "capacity": null,
+     "seatsRemaining": null
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_SOC350",
+   "code": "SOC350",
+   "name": "AP US History",
+   "department": "Social Science",
+   "level": "ap",
+   "gradeLevels": [
+    11
+   ],
+   "prerequisites": [],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "ag": "a",
+   "requirement": "social",
+   "workloadHours": 6,
+   "difficulty": 4,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_69wm62",
+     "period": "2",
+     "term": "Y",
+     "days": "all",
+     "teacher": null,
+     "capacity": null,
+     "seatsRemaining": null
+    },
+    {
+     "id": "sec_4q1xw9",
+     "period": "5",
+     "term": "Y",
+     "days": "all",
+     "teacher": null,
+     "capacity": null,
+     "seatsRemaining": null
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_SOC400",
+   "code": "SOC400",
+   "name": "AP Gov / AP Macroeconomics",
+   "department": "Social Science",
+   "level": "ap",
+   "gradeLevels": [
+    12
+   ],
+   "prerequisites": [],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "ag": "a",
+   "requirement": "social",
+   "workloadHours": 6,
+   "difficulty": 4,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_3mv1dr",
+     "period": "3",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Feldman",
+     "capacity": 36,
+     "seatsRemaining": 12
+    },
+    {
+     "id": "sec_9s385y",
+     "period": "5",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Ruiz",
+     "capacity": null,
+     "seatsRemaining": null
+    },
+    {
+     "id": "sec_mk3af",
+     "period": "6",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Ruiz",
+     "capacity": 36,
+     "seatsRemaining": 9
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_SOC410",
+   "code": "SOC410",
+   "name": "Government / Economics",
+   "department": "Social Science",
+   "level": "standard",
+   "gradeLevels": [
+    12
+   ],
+   "prerequisites": [],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "ag": "a",
+   "requirement": "social",
+   "workloadHours": 3,
+   "difficulty": 2.5,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_8ci0bl",
+     "period": "2",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Ruiz",
+     "capacity": 36,
+     "seatsRemaining": 15
+    },
+    {
+     "id": "sec_7wimam",
+     "period": "4",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Ruiz",
+     "capacity": 36,
+     "seatsRemaining": 10
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_WL303",
+   "code": "WL303",
+   "name": "Spanish 3",
+   "department": "World Languages",
+   "level": "standard",
+   "gradeLevels": [
+    10,
+    11,
+    12
+   ],
+   "prerequisites": [
+    [
+     "WL302"
+    ]
+   ],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "ag": "e",
+   "requirement": "world",
+   "workloadHours": 3,
+   "difficulty": 2.5,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_b8f9kd",
+     "period": "5",
+     "term": "Y",
+     "days": "all",
+     "teacher": null,
+     "capacity": null,
+     "seatsRemaining": null
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_WL450",
+   "code": "WL450",
+   "name": "AP Spanish Language",
+   "department": "World Languages",
+   "level": "ap",
+   "gradeLevels": [
+    11,
+    12
+   ],
+   "prerequisites": [
+    [
+     "WL303"
+    ]
+   ],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "ag": "e",
+   "requirement": "world",
+   "workloadHours": 6,
+   "difficulty": 4,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_g79wks",
+     "period": "6",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Castillo",
+     "capacity": 36,
+     "seatsRemaining": 10
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_CTE210",
+   "code": "CTE210",
+   "name": "Computer Science Principles",
+   "department": "CTE",
+   "level": "standard",
+   "gradeLevels": [
+    10,
+    11,
+    12
+   ],
+   "prerequisites": [],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "ag": "g",
+   "requirement": "elective",
+   "workloadHours": 3,
+   "difficulty": 2.5,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_cfuiph",
+     "period": "6",
+     "term": "Y",
+     "days": "all",
+     "teacher": null,
+     "capacity": null,
+     "seatsRemaining": null
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_CTE420",
+   "code": "CTE420",
+   "name": "AP Computer Science A",
+   "department": "CTE",
+   "level": "ap",
+   "gradeLevels": [
+    11,
+    12
+   ],
+   "prerequisites": [
+    [
+     "CTE210",
+     "MATH330"
+    ]
+   ],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": true,
+   "ucHonors": true,
+   "ag": "c",
+   "requirement": "elective",
+   "workloadHours": 6,
+   "difficulty": 4,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_3nlvna",
+     "period": "1",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Patel",
+     "capacity": 36,
+     "seatsRemaining": 0
+    },
+    {
+     "id": "sec_qchkk",
+     "period": "6",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Patel",
+     "capacity": 36,
+     "seatsRemaining": 3
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_ART300",
+   "code": "ART300",
+   "name": "Ceramics",
+   "department": "Visual & Performing Arts",
+   "level": "standard",
+   "gradeLevels": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "prerequisites": [],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "semester",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "ag": "f",
+   "requirement": "elective",
+   "workloadHours": 1.5,
+   "difficulty": 1.5,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_1r0iy5",
+     "period": "1",
+     "term": "S1",
+     "days": "all",
+     "teacher": "Moss",
+     "capacity": 36,
+     "seatsRemaining": 11
+    },
+    {
+     "id": "sec_8l1y2j",
+     "period": "1",
+     "term": "S2",
+     "days": "all",
+     "teacher": "Moss",
+     "capacity": 36,
+     "seatsRemaining": 4
+    },
+    {
+     "id": "sec_aqv6ek",
+     "period": "3",
+     "term": "S2",
+     "days": "all",
+     "teacher": "Moss",
+     "capacity": null,
+     "seatsRemaining": null
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_MUS200",
+   "code": "MUS200",
+   "name": "Jazz Band",
+   "department": "Visual & Performing Arts",
+   "level": "standard",
+   "gradeLevels": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "prerequisites": [],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "ag": "f",
+   "requirement": "elective",
+   "workloadHours": 3,
+   "difficulty": 2,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_lpo6o",
+     "period": "0",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Ellis",
+     "capacity": null,
+     "seatsRemaining": null
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_PE300",
+   "code": "PE300",
+   "name": "Weight Training",
+   "department": "Physical Education",
+   "level": "standard",
+   "gradeLevels": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "prerequisites": [],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "ag": null,
+   "requirement": "pe",
+   "workloadHours": 0.5,
+   "difficulty": 1,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_3f7oc2",
+     "period": "2",
+     "term": "Y",
+     "days": "all",
+     "teacher": "Brooks",
+     "capacity": 36,
+     "seatsRemaining": 20
+    },
+    {
+     "id": "sec_dspxbb",
+     "period": "4",
+     "term": "S1",
+     "days": "all",
+     "teacher": "Brooks",
+     "capacity": 36,
+     "seatsRemaining": 12
+    },
+    {
+     "id": "sec_9zz611",
+     "period": "4",
+     "term": "S2",
+     "days": "all",
+     "teacher": "Brooks",
+     "capacity": 36,
+     "seatsRemaining": 0
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_ELE100",
+   "code": "ELE100",
+   "name": "Teacher Assistant",
+   "department": "Elective",
+   "level": "standard",
+   "gradeLevels": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "prerequisites": [],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "semester",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "ag": null,
+   "requirement": "elective",
+   "workloadHours": 0,
+   "difficulty": 1,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [
+    {
+     "id": "sec_gjcsii",
+     "period": "5",
+     "term": "S1",
+     "days": "A",
+     "teacher": null,
+     "capacity": null,
+     "seatsRemaining": null
+    },
+    {
+     "id": "sec_etwbns",
+     "period": "5",
+     "term": "S1",
+     "days": "B",
+     "teacher": null,
+     "capacity": null,
+     "seatsRemaining": null
+    },
+    {
+     "id": "sec_9vqzbw",
+     "period": "6",
+     "term": "S2",
+     "days": "all",
+     "teacher": null,
+     "capacity": null,
+     "seatsRemaining": null
+    }
+   ],
+   "availability": "catalog",
+   "source": "synthetic"
+  },
+  {
+   "id": "demo_cat_LEAD200",
+   "code": "LEAD200",
+   "name": "Leadership",
+   "department": "Elective",
+   "level": "standard",
+   "gradeLevels": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "prerequisites": [],
+   "corequisites": [],
+   "recommended": [],
+   "credits": 10,
+   "duration": "year",
+   "schoolWeighted": false,
+   "ucHonors": false,
+   "ag": "g",
+   "requirement": "elective",
+   "workloadHours": 3,
+   "difficulty": 2,
+   "offeredYears": [
+    "2027-28"
+   ],
+   "sections": [],
+   "availability": "unknown",
+   "source": "synthetic"
+  }
+ ],
+ "attendance": {
+  "source": "synthetic",
+  "summary": {
+   "daysEnrolled": 72,
+   "absences": 2,
+   "tardies": 3
+  },
+  "records": []
+ },
+ "requirements": {
+  "graduation": [
+   {
+    "key": "english",
+    "label": "English",
+    "credits": 40
+   },
+   {
+    "key": "math",
+    "label": "Mathematics",
+    "credits": 20
+   },
+   {
+    "key": "science",
+    "label": "Science",
+    "credits": 20
+   },
+   {
+    "key": "social",
+    "label": "Social Science",
+    "credits": 30
+   },
+   {
+    "key": "world",
+    "label": "World Language / Arts / CTE",
+    "credits": 10
+   },
+   {
+    "key": "pe",
+    "label": "Physical Education",
+    "credits": 20
+   },
+   {
+    "key": "elective",
+    "label": "Electives",
+    "credits": 80
+   }
+  ],
+  "totalCredits": 220,
+  "ag": [
+   {
+    "key": "a",
+    "label": "A · History/Social Science",
+    "years": 2
+   },
+   {
+    "key": "b",
+    "label": "B · English",
+    "years": 4
+   },
+   {
+    "key": "c",
+    "label": "C · Mathematics",
+    "years": 3
+   },
+   {
+    "key": "d",
+    "label": "D · Laboratory Science",
+    "years": 2
+   },
+   {
+    "key": "e",
+    "label": "E · Language other than English",
+    "years": 2
+   },
+   {
+    "key": "f",
+    "label": "F · Visual & Performing Arts",
+    "years": 1
+   },
+   {
+    "key": "g",
+    "label": "G · College-Prep Elective",
+    "years": 1
+   }
+  ],
+  "note": "Default values are typical California figures — replace them with your district’s published requirements."
+ },
+ "plans": [
+  {
+   "id": "demo_plan_stem",
+   "name": "STEM-heavy (synthetic)",
+   "maxCoursesPerYear": 7,
+   "defaultExpectedMark": "A",
+   "years": {
+    "12": [
+     {
+      "code": "ENG440"
+     },
+     {
+      "code": "MATH600",
+      "expectedMark": "B"
+     },
+     {
+      "code": "SCI450",
+      "expectedMark": "A-"
+     },
+     {
+      "code": "SOC400"
+     },
+     {
+      "code": "CTE420"
+     },
+     {
+      "code": "MUS200"
+     }
+    ]
+   }
+  },
+  {
+   "id": "demo_plan_bal",
+   "name": "Balanced (synthetic)",
+   "maxCoursesPerYear": 7,
+   "defaultExpectedMark": "A",
+   "years": {
+    "12": [
+     {
+      "code": "ENG400"
+     },
+     {
+      "code": "MATH450"
+     },
+     {
+      "code": "SCI460"
+     },
+     {
+      "code": "SOC410"
+     },
+     {
+      "code": "ART300"
+     },
+     {
+      "code": "PE300"
+     }
+    ]
+   }
+  }
+ ],
+ "scenarios": [],
+ "history": [],
+ "changes": [],
+ "scheduleRequests": [
+  {
+   "code": "ENG440",
+   "priority": "required",
+   "preference": 5
+  },
+  {
+   "code": "SOC400",
+   "priority": "required",
+   "preference": 5
+  },
+  {
+   "code": "MATH450",
+   "priority": "preferred",
+   "preference": 4
+  },
+  {
+   "code": "SCI450",
+   "priority": "preferred",
+   "preference": 5
+  },
+  {
+   "code": "CTE420",
+   "priority": "preferred",
+   "preference": 4,
+   "teacher": "Patel"
+  },
+  {
+   "code": "ART300",
+   "priority": "preferred",
+   "preference": 2
+  },
+  {
+   "code": "MUS200",
+   "priority": "preferred",
+   "preference": 3
+  }
+ ],
+ "settings": {
+  "gradePoints": null,
+  "schoolBonus": 1,
+  "replacementPolicy": "none",
+  "defaultTarget": 90,
+  "targets": {},
+  "hours": {},
+  "scheduleWeights": {
+   "advanced": 2,
+   "weightedGPA": 2,
+   "requirements": 3,
+   "electives": 3,
+   "workload": 1,
+   "free": 1,
+   "balance": 1,
+   "teacher": 1
+  },
+  "scheduleConstraints": {
+   "maxPerTerm": 7,
+   "blockedPeriods": [],
+   "freePeriods": [],
+   "wantFreePeriods": [],
+   "locked": {},
+   "allowFull": false,
+   "enforcePrereqs": true
+  },
+  "autoSyncMinutes": 30
+ },
+ "meta": {
+  "synthetic": true,
+  "createdAt": "2026-12-03T00:00:00.000Z",
+  "note": "SYNTHETIC DEMO DATA — not a real student."
+ }
+}
