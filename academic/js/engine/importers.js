@@ -234,16 +234,18 @@ export function importTranscriptCSV(text) {
  * Validate + normalise an Aeries capture (produced by shared/aeries-capture.js,
  * either inside the Mac app or via the Safari bookmarklet).
  */
+const validKey = (k) => (k && /[^|\s]/.test(String(k)) ? String(k) : null);
+
 export function normalizeCapture(capture) {
   if (!capture || capture.kind !== 'academic-intelligence-capture') throw new Error('This is not an Academic Intelligence capture.');
   const warnings = [...(capture.warnings ?? [])];
   const courses = (capture.courses ?? []).map((c) => ({
-    id: uid('course'), aeriesKey: c.key ?? null, name: c.name ?? 'Course', courseCode: c.courseCode ?? '', teacher: c.teacher ?? '', period: c.period ?? '', room: c.room ?? '', term: c.term ?? '',
+    id: uid('course'), aeriesKey: validKey(c.key), name: c.name ?? 'Course', courseCode: c.courseCode ?? '', teacher: c.teacher ?? '', period: c.period ?? '', room: c.room ?? '', term: c.term ?? '',
     designation: levelOf('', c.name), credits: null, reportedPercent: c.percent ?? null, reportedMark: c.mark ?? null,
     lastUpdated: c.lastUpdated ?? null, missingCount: c.missingCount ?? null,
     policy: { ...defaultPolicy(), method: c.categories?.some((k) => k.weight > 0) ? 'weighted' : 'points', categories: (c.categories ?? []).map((k) => ({ name: k.name, weight: k.weight ?? 0, dropLowest: 0, isExtraCredit: false })) },
     assignments: (c.assignments ?? []).map((a) => ({
-      id: uid('a'), aeriesKey: a.key ?? null, name: a.name, category: a.category ?? 'Uncategorized', date: normalizeDate(a.dueDate ?? a.date), assignedDate: normalizeDate(a.assignedDate),
+      id: uid('a'), aeriesKey: validKey(c.key) ? validKey(a.key) : null, name: a.name, category: a.category ?? 'Uncategorized', date: normalizeDate(a.dueDate ?? a.date), assignedDate: normalizeDate(a.assignedDate),
       score: a.score ?? null, maxScore: a.maxScore ?? 0, missing: !!a.missing, excused: !!a.excused, late: !!a.late, extraCredit: !!a.extraCredit,
       description: a.description ?? '', comment: a.comment ?? '', gradingComplete: a.gradingComplete ?? null, weight: 1, source: 'aeries',
     })),

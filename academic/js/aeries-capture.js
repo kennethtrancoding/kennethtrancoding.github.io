@@ -97,7 +97,7 @@
     var out = { assignments: [], categories: [] };
     var tables = Array.prototype.slice.call(doc.querySelectorAll('table'));
     tables.forEach(function (t) {
-      var rows = Array.prototype.slice.call(t.querySelectorAll('tr'));
+      var rows = Array.prototype.slice.call(t.querySelectorAll('tr')).filter(function (r) { return r.closest('table') === t; });
       if (rows.length < 2) return;
       var hi = -1, map = null;
       for (var i = 0; i < Math.min(rows.length, 4); i++) {
@@ -144,6 +144,15 @@
 
   /* ---------- strategies ---------- */
 
+  // Stable per-class id from whatever this portal fills in (some leave GradebookNumber/TermCode blank).
+  function summaryKey(d) {
+    var parts = [pick(d, [/^gradebooknumber$/i]), pick(d, [/^sectionnumber$/i]), pick(d, [/^coursenumber$/i]), pick(d, [/^period$/i]), pick(d, [/^termcode$/i]) || pick(d, [/^termgrouping$/i])]
+      .map(function (x) { return x == null ? '' : String(x).trim(); });
+    if (parts.some(function (x) { return x; })) return parts.join('|');
+    var n = pick(d, [/^coursename$/i, /course.?title/i]);
+    return n ? 'name|' + n + '|' + (pick(d, [/^period$/i]) || '') : null;
+  }
+
   async function classSummary(base, warnings, diag) {
     try {
       var data = await getJSON(base + 'Widgets/ClassSummary/GetClassSummary?IsProfile=True');
@@ -151,7 +160,8 @@
       diag.classSummaryKeys = data[0] ? Object.keys(data[0]) : [];
       return data.map(function (d) {
         return {
-          key: String(pick(d, [/^gradebooknumber$/i, /gradebook.?number/i, /^gn$/i]) || '') + '|' + String(pick(d, [/^termcode$/i, /^term$/i]) || ''),
+          key: summaryKey(d),
+          gradebookName: pick(d, [/^gradebookname$/i]) || null,
           gradebook: pick(d, [/^gradebooknumber$/i, /gradebook.?number/i]),
           termCode: pick(d, [/^termcode$/i]),
           term: pick(d, [/termgrouping/i, /^termdescription$/i, /^term$/i]),
@@ -175,21 +185,112 @@
     }
   }
 
-  async function gradebookDetails(base, course, warnings) {
-    if (!course.gradebook) return false;
-    var urls = [
-      base + 'GradebookDetails.aspx?gn=' + encodeURIComponent(course.gradebook) + (course.termCode ? '&term=' + encodeURIComponent(course.termCode) : ''),
-      base + 'GradebookDetails.aspx?GradebookNumber=' + encodeURIComponent(course.gradebook) + (course.termCode ? '&Term=' + encodeURIComponent(course.termCode) : ''),
-    ];
-    for (var i = 0; i < urls.length; i++) {
-      try {
-        var doc = await getDoc(urls[i]);
-        var ex = extractTables(doc);
-        if (ex.assignments.length) { course.assignments = ex.assignments; course.categories = ex.categories; return true; }
-      } catch (e) { if (e.message === 'session-expired') throw e; }
+  /* Gradebook details: Aeries shows one class at a time; a dropdown (…dlGN) switches
+     classes with an ASP.NET postback. Step through it exactly as the page does. */
+  function formFields(form) {
+    var out = [];
+    Array.prototype.forEach.call(form.querySelectorAll('input'), function (el) {
+      var n = el.getAttribute('name'); if (!n) return;
+      var t = (el.getAttribute('type') || 'text').toLowerCase();
+      if (['submit', 'button', 'image', 'reset', 'file'].indexOf(t) >= 0) return;
+      if ((t === 'checkbox' || t === 'radio') && !el.hasAttribute('checked')) return;
+      out.push([n, el.getAttribute('value') || '']);
+    });
+    Array.prototype.forEach.call(form.querySelectorAll('select'), function (sel) {
+      var n = sel.getAttribute('name'); if (!n) return;
+      var o = sel.querySelector('option[selected]') || sel.querySelector('option');
+      out.push([n, o ? (o.getAttribute('value') != null ? o.getAttribute('value') : txt(o)) : '']);
+    });
+    return out;
+  }
+
+  async function postBack(pageUrl, doc, selectName, value) {
+    var form = doc.querySelector('form');
+    if (!form) throw new Error('no form');
+    var fields = formFields(form).filter(function (p) { return p[0] !== '__EVENTTARGET' && p[0] !== '__EVENTARGUMENT' && p[0] !== selectName; });
+    fields.push(['__EVENTTARGET', selectName], ['__EVENTARGUMENT', ''], [selectName, value]);
+    var body = new URLSearchParams(fields).toString();
+    var action = new URL(form.getAttribute('action') || pageUrl, pageUrl).toString();
+    var r = await fetch(action, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    var html = await r.text();
+    if (/LoginParent|portalAccountUsername/i.test(html) && !/assignment/i.test(html)) throw new Error('session-expired');
+    return new DOMParser().parseFromString(html, 'text/html');
+  }
+
+  function parseOption(text) {
+    var parts = String(text).split(/\s*-\s+/);
+    return { period: (parts[0] || '').trim(), name: (parts[1] || text).replace(/-\s*$/, '').trim() };
+  }
+
+  // Teacher shown on a gradebook-details page (next to the teacher's mailto link), e.g. "Lastname, F".
+  function detailsTeacher(doc) {
+    var a = doc.querySelector('a[href^="mailto:"]');
+    if (!a) return null;
+    var around = txt(a.parentNode || a);
+    var m = around.match(/([A-Z][A-Za-z'\-]+,\s*[A-Z][A-Za-z]*)/);
+    return m ? m[1] : null;
+  }
+  const lastName = function (t) { return String(t || '').split(',')[0].trim().toLowerCase(); };
+
+  function matchCourse(courses, opt) {
+    var n = opt.name.toLowerCase();
+    var byName = courses.filter(function (c) {
+      return [c.name, c.gradebookName].some(function (x) { var cn = String(x || '').toLowerCase(); return cn && (cn === n || cn.indexOf(n) >= 0 || n.indexOf(cn) >= 0); });
+    });
+    return byName.find(function (c) { return String(c.period) === opt.period; }) || byName[0] || null;
+  }
+
+  async function gradebooksFromDetails(base, courses, warnings, diag) {
+    var url = base + 'GradebookDetails.aspx';
+    var doc;
+    try { doc = await getDoc(url); } catch (e) { if (e.message === 'session-expired') throw e; warnings.push('Could not open Gradebook Details (' + e.message + ').'); return 0; }
+    var sel = doc.querySelector('select[name$="dlGN"], select[id$="dlGN"]');
+    var found = 0;
+    if (!sel) {
+      var only = extractTables(doc);
+      if (only.assignments.length) {
+        var heading = pageHeading(doc);
+        var c0 = (courses.length === 1 ? courses[0] : null) || courses.find(function (c) { return heading && heading.toLowerCase().indexOf(String(c.name).toLowerCase()) >= 0; });
+        if (c0) { c0.assignments = only.assignments; c0.categories = only.categories; found = 1; }
+      }
+      if (!found) warnings.push('Gradebook Details has no class selector on this portal version; assignments were not read.');
+      return found;
     }
-    warnings.push('No assignment table found for “' + course.name + '”. Open its gradebook details page and run the capture there.');
-    return false;
+    var name = sel.getAttribute('name');
+    var opts = Array.prototype.map.call(sel.querySelectorAll('option'), function (o) { return { value: o.getAttribute('value'), text: txt(o), selected: o.hasAttribute('selected') }; });
+    diag.gradebookOptions = opts.length;
+    var current = doc;
+    for (var i = 0; i < opts.length; i++) {
+      var o = opts[i];
+      var d;
+      try { d = o.selected ? doc : await postBack(url, current, name, o.value); }
+      catch (e) { if (e.message === 'session-expired') throw e; warnings.push('Could not open the gradebook “' + o.text + '” (' + e.message + ').'); continue; }
+      current = d;
+      // Make sure the page really switched to this class before attributing its assignments.
+      var shown = d.querySelector('select[name="' + name + '"] option[selected]');
+      if (shown && shown.getAttribute('value') !== o.value) { warnings.push('Aeries did not switch to “' + o.text + '”; skipped it.'); continue; }
+      var ex = extractTables(d);
+      var meta = parseOption(o.text);
+      var course = matchCourse(courses, meta);
+      if (!course) {
+        // Gradebook names can differ from schedule names; fall back to the one class without
+        // assignments whose teacher (from the class summary) appears on this gradebook page.
+        var teacher = detailsTeacher(d);
+        var pageText = txt(d.body || d.documentElement);
+        var sameTeacher = courses.filter(function (c) {
+          if (!c.teacher || (c.assignments || []).length) return false;
+          return teacher ? lastName(c.teacher) === lastName(teacher) : pageText.indexOf(String(c.teacher).trim()) >= 0;
+        });
+        if (sameTeacher.length === 1) course = sameTeacher[0];
+        else (diag.unmatchedGradebooks = diag.unmatchedGradebooks || []).push({ option: meta.name, candidates: sameTeacher.length });
+      }
+      if (!course) { course = { key: 'gb|' + o.value, name: meta.name, period: meta.period, percent: null, mark: null, assignments: [], categories: [] }; courses.push(course); }
+      course.assignments = ex.assignments;
+      course.categories = ex.categories;
+      if (ex.assignments.length) found++;
+    }
+    return found;
   }
 
   function pageHeading(doc) {
@@ -207,15 +308,12 @@
     var base = portalBase();
     var warnings = [], diag = { portalBase: base, version: VERSION, strategies: [] };
     var courses = await classSummary(base, warnings, diag);
-    if (courses) {
-      diag.strategies.push('class-summary');
-      for (var i = 0; i < courses.length; i++) {
-        var ok = await gradebookDetails(base, courses[i], warnings);
-        if (ok) diag.strategies.push('gradebook-details');
-      }
-    }
-    // Current page: always also read it (works on any gradebook details page).
-    var here = document ? extractTables(document) : { assignments: [], categories: [] };
+    if (courses) diag.strategies.push('class-summary');
+    courses = courses || [];
+    var withAssignments = await gradebooksFromDetails(base, courses, warnings, diag);
+    if (withAssignments) diag.strategies.push('gradebook-details');
+    // Fallback: read the tables on the current page (e.g. bookmarklet on an unusual page).
+    var here = !withAssignments && document ? extractTables(document) : { assignments: [], categories: [] };
     if (here.assignments.length) {
       diag.strategies.push('current-page');
       var heading = pageHeading(document);

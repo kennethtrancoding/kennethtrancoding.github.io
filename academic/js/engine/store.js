@@ -30,11 +30,21 @@ export function migrate(raw) {
   const s = { ...base, ...raw, settings: { ...base.settings, ...(raw.settings ?? {}) }, portal: { ...base.portal, ...(raw.portal ?? {}) }, meta: { ...base.meta, ...(raw.meta ?? {}) } };
   s.settings.scheduleConstraints = { ...base.settings.scheduleConstraints, ...(raw.settings?.scheduleConstraints ?? {}) };
   for (const c of s.courses) { c.policy = { ...defaultPolicy(), ...(c.policy ?? {}) }; c.assignments ??= []; }
+  // Earlier captures could give every class the same blank id ("|"), which merged classes into each other.
+  // Drop those synced classes; the next sync re-creates them correctly (user-edited policies are lost for them).
+  const junk = (k) => k != null && !/[^|\s]/.test(String(k));
+  if (s.courses.some((c) => c.dataSource === 'aeries' && junk(c.aeriesKey))) {
+    s.courses = s.courses.filter((c) => !(c.dataSource === 'aeries' && junk(c.aeriesKey)));
+    s.history = (s.history ?? []).filter((h) => !junk(h.courseKey));
+    s.changes = [];
+    s.portal.lastSync = null; // forces the next automatic sync
+  }
   s.schemaVersion = SCHEMA_VERSION;
   return s;
 }
 
-const courseMatch = (a, b) => (a.aeriesKey && a.aeriesKey === b.aeriesKey) || (a.name === b.name && String(a.period ?? '') === String(b.period ?? ''));
+const realKey = (k) => (k && /[^|\s]/.test(String(k)) ? k : null);
+const courseMatch = (a, b) => (realKey(a.aeriesKey) && a.aeriesKey === b.aeriesKey) || (a.name === b.name && String(a.period ?? '') === String(b.period ?? ''));
 const asgMatch = (a, b) => (a.aeriesKey && a.aeriesKey === b.aeriesKey) || (a.name === b.name && (a.date ?? '') === (b.date ?? ''));
 
 /**
