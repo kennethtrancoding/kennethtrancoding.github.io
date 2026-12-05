@@ -147,6 +147,7 @@ export function settingsView() {
       field('Current grade level', select(st.student?.gradeLevel ?? 9, [9, 10, 11, 12], (v) => set((s) => { s.student = { ...(s.student ?? { name: '' }), gradeLevel: Number(v) }; }))))),
     section('Grades & GPA', h('div.form',
       field('Default target %', input(st.settings.defaultTarget, (v) => set((s) => { s.settings.defaultTarget = v ?? 90; }), { type: 'number', inputmode: 'decimal' })),
+      field('Decimal places for percentages', select(st.settings.decimals ?? 2, [2, 3, 4], (v) => set((s) => { s.settings.decimals = Number(v); }))),
       field('Grade points', select(st.settings.gradePoints ? 'pm' : 'std', [['std', 'A/B/C = 4/3/2 (no +/−)'], ['pm', 'Plus/minus (A− 3.7 …)']], (v) => set((s) => { s.settings.gradePoints = v === 'pm' ? { ...PLUS_MINUS_POINTS } : null; }))),
       field('School honors/AP bonus', input(st.settings.schoolBonus, (v) => set((s) => { s.settings.schoolBonus = v ?? 1; }), { type: 'number', inputmode: 'decimal', step: 0.5 })),
       field('Repeated courses (school GPA)', select(st.settings.replacementPolicy, [['none', 'Count both'], ['latest', 'Latest replaces'], ['highest', 'Highest replaces'], ['uc', 'UC rule (D/F only)']], (v) => set((s) => { s.settings.replacementPolicy = v; }))))),

@@ -64,7 +64,8 @@ function discrepancyCard(d) {
   const best = d.hypotheses.find((x) => x.matches);
   return h('details.card.warn-card',
     h('summary', `Calculated ${pct(d.calculated)} differs from Aeries ${pct(d.reported)} (${signed(d.diff)}). ${best ? `Likely: ${best.label.toLowerCase()}.` : 'No single explanation matches.'}`),
-    h('div.pad', d.hypotheses.slice(0, 6).map((x) => h('div.hyp', h('span', x.matches ? '✓ ' : '· ', x.label), h('span.mono.muted', `${pct(x.percent)} (${signed(x.diff)})`))),
+    h('div.pad', d.categoryChecks.filter((x) => !x.matches).map((x) => h('div.hyp', h('span', `✕ ${x.name}: Aeries ${x.aeries.points ?? '—'}/${x.aeries.max ?? '—'} (${x.aeries.percent ?? '—'}%) · app ${num(x.calc?.earned)}/${num(x.calc?.possible)} (${pct(x.calc?.percent)})`), h('span.small.muted', x.note ?? ''))),
+      d.hypotheses.slice(0, 6).map((x) => h('div.hyp', h('span', x.matches ? '✓ ' : '· ', x.label), h('span.mono.muted', `${pct(x.percent)} (${signed(x.diff)})`))),
       d.general.map((t) => h('p.small.muted', t))));
 }
 
@@ -79,7 +80,7 @@ function assignmentList(c, g) {
         h('div.asg-main', h('div.asg-name', a.name), h('div.asg-sub', `${a.category} · ${a.date ?? 'no date'}`, ...statusPills(a, g))),
         h('div.asg-score',
           h('div.mono', `${a.score == null ? '—' : num(a.score)}/${num(a.maxScore)}`),
-          h('div.mono.small', { style: { color: gradeColor(p) } }, p == null ? (im ? `full ${signed(im.potentialGain)}` : '') : pct(p, 1))));
+          h('div.mono.small', { style: { color: gradeColor(p) } }, p == null ? (im ? `full ${signed(im.potentialGain)}` : '') : pct(p))));
     }) : h('p.pad.muted', 'No assignments.')),
     h('div.btn-row.pad', button('Add assignment', () => editAssignment(c, null), 'primary'),
       button('Delete course', () => confirmSheet('Delete course?', `${c.name} and its assignments will be removed from this device.`, 'Delete', () => { mutate((s) => { s.courses = s.courses.filter((x) => x.id !== c.id); }, { rerender: false }); navigate('#/grades'); }))),
@@ -116,10 +117,10 @@ function breakdown(g) {
       h('thead', h('tr', ['Category', 'Weight', 'Eff.', 'Points', '%', 'Contrib.'].map((t) => h('th', t)))),
       h('tbody', g.categories.map((k) => h('tr',
         h('td', `${k.period ? `[${k.period}] ` : ''}${k.name}${k.isExtraCredit ? ' (EC)' : ''}`),
-        h('td.mono', k.weight == null ? '—' : `${num(k.weight)}%`), h('td.mono', pct(k.effectiveWeight, 1)),
-        h('td.mono', `${num(k.earned)}/${num(k.possible)}`), h('td.mono', k.empty ? 'empty' : pct(k.percent, 1)), h('td.mono', num(k.contribution, 3)))))))),
+        h('td.mono', k.weight == null ? '—' : `${num(k.weight)}%`), h('td.mono', pct(k.effectiveWeight)),
+        h('td.mono', `${num(k.earned)}/${num(k.possible)}`), h('td.mono', k.empty ? 'empty' : pct(k.percent)), h('td.mono', num(k.contribution, 3)))))))),
     section('Contribution to the grade', bars(g.categories.filter((k) => !k.empty).map((k) => ({ label: k.name, value: k.contribution, color: gradeColor(k.percent) })), { format: (v) => num(v, 2) })),
-    section('Calculation steps', h('ol.steps', g.steps.map((t) => h('li', t)))),
+    section('Calculation steps', h('ol.steps', g.steps.map((t) => h('li', t))), h('p.pad.small.muted', `Exact: ${g.percent == null ? '—' : `${g.percent}%`} · shown as ${pct(g.rounded)} (${g.policy.rounding.mode === 'floor' ? 'truncated like Aeries' : g.policy.rounding.mode}, ${g.policy.rounding.decimals} dp)`)),
     g.warnings.length ? section('Warnings', g.warnings.map((w) => h('p.pad.small', w))) : null,
     section(`Excluded (${g.excluded.length})`, g.excluded.length ? g.excluded.map((e) => row(e.name, null, { sub: e.reason })) : h('p.pad.muted', 'Nothing excluded.')),
     section('Every scored item', h('div.table-scroll', h('table.data',
@@ -211,6 +212,6 @@ export function assignmentsView() {
       const p = a.score != null && a.maxScore > 0 ? (a.score / a.maxScore) * 100 : null;
       return h('div.asg.tappable', { onclick: () => editAssignment(c, a) },
         h('div.asg-main', h('div.asg-name', a.name), h('div.asg-sub', `${c.name} · ${a.category} · ${a.date ?? ''}`, a.missing ? pill('Missing', 'red') : null)),
-        h('div.asg-score', h('div.mono', `${a.score == null ? '—' : num(a.score)}/${num(a.maxScore)}`), h('div.mono.small', { style: { color: gradeColor(p) } }, p == null ? '' : pct(p, 1))));
+        h('div.asg-score', h('div.mono', `${a.score == null ? '—' : num(a.score)}/${num(a.maxScore)}`), h('div.mono.small', { style: { color: gradeColor(p) } }, p == null ? '' : pct(p))));
     })));
 }

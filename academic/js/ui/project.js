@@ -1,4 +1,4 @@
-import { h, pct, num, signed, section, field, input, select, segmented, button, empty, gradeColor } from './dom.js';
+import { h, pct, p100, num, signed, section, field, input, select, segmented, button, empty, gradeColor } from './dom.js';
 import { lineChart, histogram, bars } from './charts.js';
 import { app, mutate, render, course as getCourse, target, navigate } from '../state.js';
 import { METHODS, projectCourse } from '../engine/projection.js';
@@ -75,16 +75,16 @@ function results(r, c, t) {
   return h('div',
     r.notes.length ? section(null, r.notes.map((n) => h('p.pad.small', 'ⓘ ', n))) : null,
     h('div.metrics',
-      metric('Current', pct(r.current.rounded, 1), r.current.letter),
-      metric('Expected final', pct(r.expected.rounded, 1), `${r.expected.letter ?? ''} · ${r.methodLabel}`),
-      metric('Worst / best', `${num(r.worst.rounded, 1)}–${num(r.best.rounded, 1)}`, 'all zeros vs all perfect'),
-      metric(`P(≥ ${t}%)`, s?.probTarget != null ? `${Math.round(s.probTarget * 100)}%` : '—', s ? `90% interval ${num(s.p5, 1)}–${num(s.p95, 1)}` : 'no remaining work')),
+      metric('Current', pct(r.current.rounded), r.current.letter),
+      metric('Expected final', pct(r.expected.rounded), `${r.expected.letter ?? ''} · ${r.methodLabel}`),
+      metric('Worst / best', `${pct(r.worst.rounded)} – ${pct(r.best.rounded)}`, 'all zeros vs all perfect'),
+      metric(`P(≥ ${t}%)`, s?.probTarget != null ? `${Math.round(s.probTarget * 100)}%` : '—', s ? `90% interval ${pct(s.p5)}–${pct(s.p95)}` : 'no remaining work')),
     s ? section(`Simulated final grades (n = ${s.n})`, histogram(s.histogram, { target: t, median: s.p50 })) : null,
     s ? section('Letter-grade probabilities', bars(Object.entries(s.letters).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v * 100, color: 'var(--c-blue)' })), { format: (v) => `${Math.round(v)}%`, max: 100 })) : null,
     section('Trajectory (shaded: 5th–95th percentile)', lineChart([{ name: 'Actual', points: hist, color: 'var(--text)' }, ...projSeries], { height: 190, xType: 'date', band, yFormat: (v) => num(v, 1), rules: [{ y: t, label: 'target' }] })),
     section(`Performance profile (${r.profile.overall.n} graded)`, h('div.table-scroll', h('table.data',
       h('thead', h('tr', ['Category', 'n', 'Mean', 'SD', 'EWMA', 'Shrunk'].map((x) => h('th', x)))),
-      h('tbody', r.profile.categories.map((k) => h('tr', h('td', k.name), h('td.mono', k.n), h('td.mono', pct(k.mean * 100, 1)), h('td.mono', num((k.sd ?? 0) * 100, 1)), h('td.mono', pct(k.ewma * 100, 1)), h('td.mono', pct(k.shrunkMean * 100, 1))))))),
+      h('tbody', r.profile.categories.map((k) => h('tr', h('td', k.name), h('td.mono', k.n), h('td.mono', pct(p100(k.mean))), h('td.mono', k.sd == null ? '—' : num(k.sd * 100, 2)), h('td.mono', pct(p100(k.ewma))), h('td.mono', pct(p100(k.shrunkMean)))))))),
       r.profile.overall.regression ? h('p.small.muted.pad', `Trend ${signed(r.profile.overall.regression.slope * 100)} pts/assignment, R² ${num(r.profile.overall.regression.r2, 2)}, t = ${num(r.profile.overall.regression.t, 1)}${Math.abs(r.profile.overall.regression.t) < 2 ? ' — not statistically significant' : ''}.`) : null));
 }
 

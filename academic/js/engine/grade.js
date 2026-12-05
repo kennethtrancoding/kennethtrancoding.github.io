@@ -12,6 +12,25 @@ export const DEFAULT_SCALE = [
   { letter: 'F', min: 0 },
 ];
 
+const NO_A_PLUS = DEFAULT_SCALE.filter((s) => s.letter !== 'A+');
+const STRAIGHT = [{ letter: 'A', min: 90 }, { letter: 'B', min: 80 }, { letter: 'C', min: 70 }, { letter: 'D', min: 60 }, { letter: 'F', min: 0 }];
+export const SCALES = { standard: DEFAULT_SCALE, noAPlus: NO_A_PLUS, straight: STRAIGHT };
+
+/** Pick the common letter scale that reproduces the mark Aeries reported at that percentage. */
+export function inferScale(percent, mark) {
+  if (percent == null || !mark) return null;
+  const m = String(mark).trim().toUpperCase();
+  for (const [id, scale] of Object.entries(SCALES)) if (letterFor(percent, scale) === m) return { id, scale: scale.map((x) => ({ ...x })) };
+  return null;
+}
+
+/** Does a calculated percentage display as Aeries' number (Aeries truncates; allow rounding too)? */
+export function sameDisplayed(calc, shown) {
+  if (calc == null || shown == null) return false;
+  const dp = Math.min(4, (String(shown).split('.')[1] ?? '').length);
+  return roundMode(calc, 'floor', dp) === norm(shown) || roundMode(calc, 'round', dp) === norm(shown) || Math.abs(calc - shown) < 0.005;
+}
+
 export function defaultPolicy() {
   return {
     method: 'points',               // 'points' | 'weighted' | 'standards'
@@ -126,7 +145,7 @@ export function prepareItems(course, policy) {
     }
     if (a.excused) { excluded.push({ id: a.id, name: a.name, reason: 'Excused' }); continue; }
     const max = Number(a.maxScore) || 0;
-    let score = a.score == null || a.score === '' ? null : Number(a.score);
+    let score = a.score == null || a.score === '' || !Number.isFinite(Number(a.score)) ? null : Number(a.score); // junk → not graded, never NaN
     const notes = [];
     const rts = retakesFor.get(a.id);
     if (rts?.length) { const m = mergeRetakes({ ...a, score }, rts, policy); score = m.score; if (m.note) notes.push(m.note); }
@@ -148,7 +167,7 @@ export function prepareItems(course, policy) {
     }
     const ec = !!a.extraCredit || (max === 0 && score > 0);
     if (!ec && max === 0) { excluded.push({ id: a.id, name: a.name, reason: '0-point assignment (no effect)' }); continue; }
-    const w = a.weight == null ? 1 : Number(a.weight);
+    const w = a.weight == null || !Number.isFinite(Number(a.weight)) ? 1 : Number(a.weight);
     items.push({
       id: a.id, name: a.name, category: a.category || 'Uncategorized', date: a.date ?? null,
       period: a.gradingPeriod ?? null, score, maxScore: max, weight: w, ec,
@@ -294,10 +313,30 @@ export function explainDiscrepancy(course) {
   const reported = course.reportedPercent;
   if (reported == null) return null;
   const base = computeGrade(course);
-  const tol = 0.05;
-  const diff = base.rounded == null ? null : norm(base.rounded - reported);
-  const result = { reported, calculated: base.rounded, diff, matches: diff != null && Math.abs(diff) <= tol, letterMatches: course.reportedMark ? course.reportedMark.trim().toUpperCase() === String(base.letter ?? '').toUpperCase() : null, hypotheses: [] };
+  const exact = base.percent;
+  const result = {
+    reported, calculated: base.rounded, diff: exact == null ? null : norm(exact - reported),
+    matches: sameDisplayed(exact, reported),
+    letterMatches: course.reportedMark && base.letter ? course.reportedMark.trim().toUpperCase() === base.letter.toUpperCase() : null,
+    categoryChecks: [], hypotheses: [], general: [],
+  };
+  // 1) Category by category against Aeries' own totals: the most direct evidence.
+  for (const rc of course.reportedCategories ?? []) {
+    const mine = base.categories.find((k) => k.name.trim().toLowerCase() === String(rc.name).trim().toLowerCase());
+    if (!mine) { if ((rc.max ?? 0) > 0) result.categoryChecks.push({ name: rc.name, aeries: rc, calc: null, matches: false, note: 'This category has no assignments in the app.' }); continue; }
+    const empty = !(rc.max > 0) && !(mine.possible > 0);
+    const ok = empty || (rc.percent != null && sameDisplayed(mine.percent, rc.percent)) || (rc.max != null && Math.abs(rc.max - mine.possible) <= 0.5 && Math.abs((rc.points ?? 0) - mine.earned) <= 0.5);
+    const check = { name: rc.name, aeries: rc, calc: { earned: mine.earned, possible: mine.possible, percent: mine.percent }, matches: ok };
+    if (!ok) {
+      const dMax = rc.max != null ? norm(rc.max - mine.possible) : null, dPts = rc.points != null ? norm(rc.points - mine.earned) : null;
+      check.note = dMax && Math.abs(dMax) > 0.5
+        ? `Aeries counts ${dMax > 0 ? dMax : -dMax} ${dMax > 0 ? 'more' : 'fewer'} possible points here: an assignment is treated differently (extra credit, excused, ungraded, or not visible to students).`
+        : dPts ? `Same possible points but ${dPts > 0 ? dPts : -dPts} ${dPts > 0 ? 'more' : 'fewer'} earned in Aeries: a score differs or a retake/late rule applies.` : 'Category percentages differ.';
+    }
+    result.categoryChecks.push(check);
+  }
   if (result.matches) return result;
+  // 2) Alternative policies that would reproduce Aeries' number (only ones that change the result).
   const p = normalizePolicy(course.policy);
   const variants = [];
   if (p.method === 'weighted') variants.push(['Teacher may use total points instead of category weights', { ...p, method: 'points' }]);
@@ -310,10 +349,8 @@ export function explainDiscrepancy(course) {
   if (p.curve.type !== 'none') variants.push(['The curve may not be applied in Aeries', { ...p, curve: { type: 'none' } }]);
   const tryCourse = (label, c, pol) => {
     const r = computeGrade(c, pol ?? c.policy);
-    if (r.percent == null) return;
-    const exact = r.percent;
-    const d = norm(exact - reported);
-    result.hypotheses.push({ label, percent: norm(exact), diff: d, matches: Math.abs(d) <= tol || Math.abs(roundMode(exact, 'round', 1) - reported) <= 0.001 || Math.abs(roundMode(exact, 'round', 0) - reported) <= 0.001 });
+    if (r.percent == null || (exact != null && Math.abs(r.percent - exact) < 1e-9)) return; // no effect → not an explanation
+    result.hypotheses.push({ label, percent: norm(r.percent), diff: norm(r.percent - reported), matches: sameDisplayed(r.percent, reported) });
   };
   for (const [label, pol] of variants) tryCourse(label, course, pol);
   const ungraded = (course.assignments ?? []).filter((a) => a.score == null && !a.excused && !a.missing);
@@ -321,6 +358,12 @@ export function explainDiscrepancy(course) {
     const c = clone(course);
     for (const a of c.assignments) if (a.score == null && !a.excused && !a.missing) a.score = 0;
     tryCourse(`Teacher may be counting ${ungraded.length} ungraded assignment(s) as 0`, c);
+  }
+  const ec = (course.assignments ?? []).filter((a) => a.extraCredit && a.maxScore > 0);
+  if (ec.length) {
+    const c = clone(course);
+    for (const a of c.assignments) if (a.extraCredit && a.maxScore > 0) a.extraCredit = false;
+    tryCourse(`${ec.length} assignment(s) marked extra credit may count as regular work`, c);
   }
   if ((course.assignments ?? []).some((a) => a.weight != null && a.weight !== 1)) {
     const c = clone(course);

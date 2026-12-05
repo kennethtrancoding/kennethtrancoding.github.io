@@ -2,7 +2,7 @@
 // warnings for a review step; nothing is committed without the user's approval.
 
 import { uid } from './util.js';
-import { defaultPolicy } from './grade.js';
+import { defaultPolicy, inferScale } from './grade.js';
 
 export function parseCSV(text) {
   const rows = [];
@@ -243,7 +243,10 @@ export function normalizeCapture(capture) {
     id: uid('course'), aeriesKey: validKey(c.key), name: c.name ?? 'Course', courseCode: c.courseCode ?? '', teacher: c.teacher ?? '', period: c.period ?? '', room: c.room ?? '', term: c.term ?? '',
     designation: levelOf('', c.name), credits: null, reportedPercent: c.percent ?? null, reportedMark: c.mark ?? null,
     lastUpdated: c.lastUpdated ?? null, missingCount: c.missingCount ?? null,
-    policy: { ...defaultPolicy(), method: c.categories?.some((k) => k.weight > 0) ? 'weighted' : 'points', categories: (c.categories ?? []).map((k) => ({ name: k.name, weight: k.weight ?? 0, dropLowest: 0, isExtraCredit: false })) },
+    // Aeries shows percentages truncated (not rounded) to 2 decimals, and each teacher picks a letter scale.
+    policy: { ...defaultPolicy(), method: c.categories?.some((k) => k.weight > 0) ? 'weighted' : 'points', categories: (c.categories ?? []).map((k) => ({ name: k.name, weight: k.weight ?? 0, dropLowest: 0, isExtraCredit: false })),
+      rounding: { mode: 'floor', decimals: 2 }, ...(() => { const s = inferScale(c.percent, c.mark); return s ? { scale: s.scale, scaleInferred: s.id } : {}; })() },
+    reportedCategories: (c.categories ?? []).filter((k) => k.max != null || k.points != null || k.percent != null).map((k) => ({ name: k.name, points: k.points ?? null, max: k.max ?? null, percent: k.percent ?? null })),
     assignments: (c.assignments ?? []).map((a) => ({
       id: uid('a'), aeriesKey: validKey(c.key) ? validKey(a.key) : null, name: a.name, category: a.category ?? 'Uncategorized', date: normalizeDate(a.dueDate ?? a.date), assignedDate: normalizeDate(a.assignedDate),
       score: a.score ?? null, maxScore: a.maxScore ?? 0, missing: !!a.missing, excused: !!a.excused, late: !!a.late, extraCredit: !!a.extraCredit,

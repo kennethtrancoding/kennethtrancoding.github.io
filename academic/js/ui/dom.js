@@ -34,7 +34,14 @@ export function s(tag, attrs = {}, ...children) {
   return el;
 }
 
-export const pct = (x, d = 2) => (x == null || !Number.isFinite(x) ? '—' : `${roundMode(x, 'round', d).toFixed(d)}%`);
+// Display precision for percentages (Data & Settings → Decimal places). Grades are shown the way
+// Aeries shows them: truncated, not rounded, so 101.6875 displays as 101.68 — never higher than the real value.
+let DEC = 2;
+export function setDecimals(n) { DEC = Math.min(4, Math.max(1, Number(n) || 2)); }
+export const decimals = () => DEC;
+export const pct = (x, d = DEC) => (x == null || !Number.isFinite(x) ? '—' : `${roundMode(x, 'floor', d).toFixed(d)}%`);
+/** fraction (0–1) → percent, keeping null as null instead of turning it into 0 */
+export const p100 = (x) => (x == null || !Number.isFinite(x) ? null : x * 100);
 export const num = (x, d = 2) => {
   if (x == null || !Number.isFinite(x)) return '—';
   const r = roundMode(x, 'round', d);

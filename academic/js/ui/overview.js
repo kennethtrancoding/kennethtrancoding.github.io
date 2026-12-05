@@ -44,11 +44,11 @@ export function courseCell(c) {
   return h('div.course-cell.tappable', { onclick: () => navigate(`#/course/${c.id}`) },
     h('div.cc-top',
       h('div.cc-name', c.name, d && !d.matches ? h('span.warn-dot', { title: 'Differs from Aeries' }, ' ⚠︎') : null),
-      h('div.cc-grade', h('span.mono', pct(g.rounded, 1)), letterBadge(g.letter, g.rounded))),
+      h('div.cc-grade', h('span.mono', pct(g.rounded)), letterBadge(g.letter, g.rounded))),
     h('div.cc-sub',
       h('span', `P${c.period || '–'} · ${c.teacher || ''}`),
       ch != null ? h('span.mono', { style: { color: ch < 0 ? 'var(--c-red)' : 'var(--muted)' } }, signed(ch)) : null,
-      h('span.mono', `proj ${pct(proj, 1)}`),
+      h('span.mono', `proj ${pct(proj)}`),
       nl ? h('span.mono', `${nl.gapToNext != null ? `${num(nl.gapToNext)}↑` : 'top'} / ${num(nl.marginAbove)}↓`) : null,
       riskCell(c)));
 }

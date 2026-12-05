@@ -1,5 +1,5 @@
 // Academic Intelligence — iPhone web app entry point (hash router + tab bar).
-import { h } from './ui/dom.js';
+import { h, setDecimals } from './ui/dom.js';
 import { app, setRender, requestPersistence } from './state.js';
 import { overviewView } from './ui/overview.js';
 import { gradesView, courseView, assignmentsView } from './ui/grades.js';
@@ -51,6 +51,7 @@ function icon(d) {
 
 function render() {
   const path = location.hash.replace(/^#\/?/, '');
+  setDecimals(app.store.settings?.decimals ?? 2);
   const [re, tab, view] = ROUTES.find(([r]) => r.test(path)) ?? ROUTES[0];
   const same = path === lastPath;
   if (!same && lastPath != null) scrollMemory.set(lastPath, window.scrollY);

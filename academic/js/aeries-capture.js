@@ -94,7 +94,7 @@
   }
 
   function extractTables(doc) {
-    var out = { assignments: [], categories: [] };
+    var out = { assignments: [], categories: [], total: null };
     var tables = Array.prototype.slice.call(doc.querySelectorAll('table'));
     tables.forEach(function (t) {
       var rows = Array.prototype.slice.call(t.querySelectorAll('tr')).filter(function (r) { return r.closest('table') === t; });
@@ -102,27 +102,31 @@
       var hi = -1, map = null;
       for (var i = 0; i < Math.min(rows.length, 4); i++) {
         var m = headerMap(Array.prototype.slice.call(rows[i].children));
-        if ((m.name != null && (m.score != null || m.pct != null)) || (m.category != null && m.weight != null)) { hi = i; map = m; break; }
+        if ((m.name != null && (m.score != null || m.pct != null)) || (m.category != null && m.name == null && (m.weight != null || (m.max != null && m.pct != null)))) { hi = i; map = m; break; }
       }
       if (!map) return;
-      var isCategoryTable = map.weight != null && map.name == null;
+      var isCategoryTable = map.category != null && map.name == null;
       rows.slice(hi + 1).forEach(function (r) {
         var c = Array.prototype.slice.call(r.children);
         if (c.length < 2) return;
         var get = function (k) { return map[k] == null ? '' : txt(c[map[k]]); };
         if (isCategoryTable) {
           var name = get('category');
-          if (!name || /^total/i.test(name)) return;
-          out.categories.push({ name: name, weight: num(get('weight')) });
+          if (!name) return;
+          if (/^total/i.test(name)) { var tp = get('pct'); out.total = { percent: num(tp), decimals: ((String(tp).match(/\.(\d+)/) || [])[1] || '').length }; return; }
+          // Aeries' own per-category totals, kept so calculated grades can be checked category by category.
+          out.categories.push({ name: name, weight: num(get('weight')), points: num(get('score')), max: num(get('max')), percent: num(get('pct')) });
           return;
         }
         var nm = get('name');
         if (!nm) return;
-        var rowText = txt(r);
         var sc = parseScoreCell(get('score'));
         var mx = num(get('max'));
         if (sc.max != null && mx == null) mx = sc.max;
-        var status = (get('status') + ' ' + rowText).toLowerCase();
+        // Status flags come only from the score and comment cells and Aeries' own row markers,
+        // never from the description (an assignment called "Find the missing angle" is not missing).
+        var flagged = function (re) { return Array.prototype.some.call(r.querySelectorAll('[class]'), function (e) { return re.test(e.getAttribute('class') || ''); }) || re.test(r.getAttribute('class') || ''); };
+        var status = (get('status') + ' ' + get('score')).toLowerCase();
         out.assignments.push({
           name: nm,
           category: get('category') || null,
@@ -131,10 +135,10 @@
           percent: num(get('pct')),
           dueDate: get('due') || null,
           assignedDate: get('assigned') || null,
-          missing: /missing/.test(status) || /\bmissing\b/i.test(r.className || ''),
+          missing: /\bmissing\b/.test(status) || flagged(/(^|\s)(?!non)\w*missing(assignment)?\b/i),
           excused: /exempt|excused/.test(status),
           late: /\blate\b/.test(status),
-          extraCredit: /extra credit/.test(status),
+          extraCredit: /\bextra credit\b|\bec\b/.test(status),
           comment: get('status') || null,
         });
       });
@@ -143,6 +147,20 @@
   }
 
   /* ---------- strategies ---------- */
+
+  // The most precise percentage the summary offers (some portals cut "Percent" to 1 decimal).
+  function bestPercent(d) {
+    var best = null, bestDp = -1;
+    ['Percent', 'CurrentPercentOrAverage', 'Average', 'CurrentMarkAndScore', 'Pct'].forEach(function (k) {
+      var v = pick(d, [new RegExp('^' + k + '$', 'i')]);
+      if (v == null || v === '') return;
+      var m = String(v).replace(/,/g, '').match(/-?\d+(?:\.(\d+))?/);
+      if (!m) return;
+      var dp = m[1] ? m[1].length : 0;
+      if (dp > bestDp) { best = Number(m[0]); bestDp = dp; }
+    });
+    return best;
+  }
 
   // Stable per-class id from whatever this portal fills in (some leave GradebookNumber/TermCode blank).
   function summaryKey(d) {
@@ -170,7 +188,7 @@
           teacher: pick(d, [/^teachername$/i, /teacher/i]),
           period: String(pick(d, [/^period$/i, /periodtitle/i]) || ''),
           room: String(pick(d, [/room/i]) || ''),
-          percent: num(pick(d, [/^percent$/i, /percent/i, /^pct$/i])),
+          percent: bestPercent(d),
           mark: pick(d, [/^currentmark$/i, /^mark$/i, /lettergrade/i]) || null,
           missingCount: num(pick(d, [/missing/i])),
           lastUpdated: pick(d, [/lastupdated/i, /updated/i]) || null,
@@ -288,6 +306,11 @@
       if (!course) { course = { key: 'gb|' + o.value, name: meta.name, period: meta.period, percent: null, mark: null, assignments: [], categories: [] }; courses.push(course); }
       course.assignments = ex.assignments;
       course.categories = ex.categories;
+      // The gradebook's Total row is usually more precise than the summary's percentage.
+      if (ex.total && ex.total.percent != null) {
+        var have = ((String(course.percent).match(/\.(\d+)/) || [])[1] || '').length;
+        if (course.percent == null || ex.total.decimals > have) course.percent = ex.total.percent;
+      }
       if (ex.assignments.length) found++;
     }
     return found;

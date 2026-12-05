@@ -65,7 +65,7 @@ function comparison(c, sim) {
     h('p.small.muted', `Margin: ${t.below ? `${num(s.rounded - t.below.min)} above ${t.below.letter}` : '—'} · ${t.above ? `${num(t.above.min - s.rounded)} below ${t.above.letter}` : 'top of scale'}`),
     h('div.cat-impact', s.categories.filter((k) => !k.empty || o.categories.find((x) => x.name === k.name && !x.empty)).map((k) => {
       const ok = o.categories.find((x) => x.name === k.name && x.period === k.period);
-      return h('div', h('span', k.name), h('span.mono.muted', `${pct(ok?.percent, 1)} → ${pct(k.percent, 1)}`), h('span.mono.small', signed(k.contribution - (ok?.contribution ?? 0))));
+      return h('div', h('span', k.name), h('span.mono.muted', `${pct(ok?.percent)} → ${pct(k.percent)}`), h('span.mono.small', signed(k.contribution - (ok?.contribution ?? 0))));
     }))));
 }
 
@@ -115,7 +115,8 @@ function simRow(a, orig, push) {
 
 function reverseCalc(c) {
   const st = app.ui.tabs.rev ??= { target: 90, mode: 'single', assignmentId: '', hypMax: 100, hypCategory: '', ecCategory: '' };
-  const cats = c.policy.categories.length ? c.policy.categories.map((k) => k.name) : [...new Set(c.assignments.map((a) => a.category))];
+  const cats = c.policy.categories.length ? c.policy.categories.map((k) => k.name) : [...new Set(c.assignments.map((a) => a.category).filter(Boolean))];
+  if (!cats.length) return section('Reverse calculator', h('p.pad.muted', 'This class has no assignments or grading categories yet, so there is nothing to solve for.'));
   const remaining = remainingAssignments(c);
   const scale = normalizePolicy(c.policy).scale;
   const focus = st.assignmentId ? remaining.find((a) => a.id === st.assignmentId) : null;

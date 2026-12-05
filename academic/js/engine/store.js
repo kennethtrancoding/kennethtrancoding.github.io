@@ -59,7 +59,11 @@ export function mergeCourses(store, incoming, { source = 'aeries', at = new Date
     if (!existing) { store.courses.push(inc); changes.push({ at, kind: 'course-added', course: inc.name }); continue; }
     const before = computeGrade(existing).rounded;
     for (const k of ['teacher', 'period', 'room', 'term', 'reportedPercent', 'reportedMark', 'lastUpdated', 'missingCount', 'courseCode']) if (inc[k] != null && inc[k] !== '') existing[k] = inc[k];
-    if (!existing.policy?.userEdited && inc.policy?.categories?.length) existing.policy = { ...existing.policy, method: inc.policy.method, categories: inc.policy.categories };
+    if (!existing.policy?.userEdited && inc.policy) {
+      existing.policy = { ...existing.policy, rounding: inc.policy.rounding ?? existing.policy?.rounding, ...(inc.policy.scale ? { scale: inc.policy.scale, scaleInferred: inc.policy.scaleInferred } : {}) };
+      if (inc.policy.categories?.length) existing.policy = { ...existing.policy, method: inc.policy.method, categories: inc.policy.categories };
+    }
+    if (inc.reportedCategories) existing.reportedCategories = inc.reportedCategories;
     const merged = [];
     for (const a of inc.assignments) {
       const old = existing.assignments.find((x) => asgMatch(x, a));
