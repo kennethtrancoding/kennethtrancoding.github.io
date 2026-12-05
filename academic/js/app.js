@@ -9,6 +9,7 @@ import { gpaView } from './ui/gpa.js';
 import { catalogView } from './ui/catalog.js';
 import { scheduleView, planView } from './ui/planning.js';
 import { moreView, settingsView } from './ui/settings.js';
+import { autoSync } from './sync.js';
 
 const TABS = [
   ['overview', 'Overview', '#/', 'M3 13h4v8H3zM10 8h4v13h-4zM17 3h4v18h-4z'],
@@ -68,6 +69,8 @@ setRender(render);
 window.addEventListener('hashchange', render);
 render();
 requestPersistence();
+autoSync();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') autoSync(); });
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('./sw.js').catch(() => {});

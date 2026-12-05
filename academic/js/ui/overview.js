@@ -7,6 +7,7 @@ import { projectCourse, riskOf } from '../engine/projection.js';
 import { nextLetterAnalysis } from '../engine/solver.js';
 import { assignmentImpacts } from '../engine/impact.js';
 import { todayISO } from '../engine/util.js';
+import { syncReady, syncNow, syncLine } from '../sync.js';
 
 export function semesterGPA(weighted, override = {}) {
   const st = app.store;
@@ -52,12 +53,20 @@ export function courseCell(c) {
       riskCell(c)));
 }
 
+function syncBar() {
+  if (!syncReady()) return null;
+  const busy = app.ui.sync?.state === 'syncing';
+  return h('div.sync-bar', h('span', { class: app.ui.sync?.state === 'error' ? 'bad' : 'muted' }, syncLine()),
+    h('button.btn.small-btn', { type: 'button', disabled: busy, onclick: () => syncNow().catch(() => {}) }, busy ? 'Syncing…' : 'Sync now'));
+}
+
 export function overviewView() {
   const st = app.store;
   if (!st.courses.length && !st.transcript.length) {
     return h('div.page',
       h('header.large', h('h1', 'Academic Intelligence'), h('p.muted', 'Your grades, analysed on this device.')),
-      empty('No data yet', 'Import your grades from Aeries with the capture bookmarklet, open a file exported from the Mac app, or try the synthetic demo.',
+      syncBar(),
+      empty('No data yet', syncReady() ? 'Tap Sync now to fetch your grades from Aeries.' : 'Set up automatic sync with your sync server, import a file from the Mac app, or try the synthetic demo.',
         button('Set up data', () => navigate('#/settings'), 'primary')));
   }
   const tr = st.transcript;
@@ -74,7 +83,8 @@ export function overviewView() {
   return h('div.page',
     h('header.large',
       h('h1', st.student?.name ?? 'Overview'),
-      h('p.muted', [st.student?.gradeLevel ? `Grade ${st.student.gradeLevel}` : null, st.portal.lastSync ? `Last import ${new Date(st.portal.lastSync).toLocaleString()}` : 'Not yet imported from Aeries'].filter(Boolean).join(' · '))),
+      h('p.muted', [st.student?.gradeLevel ? `Grade ${st.student.gradeLevel}` : null, !syncReady() ? (st.portal.lastSync ? `Last import ${new Date(st.portal.lastSync).toLocaleString()}` : 'Not yet imported from Aeries') : null].filter(Boolean).join(' · '))),
+    syncBar(),
     h('div.metrics',
       metric('Weighted GPA', num(computeGPA(tr, 'weighted', st.settings).gpa, 3), 'cumulative', '#/gpa'),
       metric('Unweighted GPA', num(computeGPA(tr, 'unweighted', st.settings).gpa, 3), 'cumulative', '#/gpa'),

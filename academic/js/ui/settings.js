@@ -1,8 +1,10 @@
-import { h, num, section, row, field, input, select, button, openSheet, pickFile, toast, download, confirmSheet } from './dom.js';
+import { h, num, section, row, field, input, select, toggle, button, openSheet, pickFile, toast, download, confirmSheet } from './dom.js';
 import { app, mutate, replaceStore, ingestCapture, navigate } from '../state.js';
 import { emptyStore, mergeCourses } from '../engine/store.js';
 import { importAssignmentsCSV } from '../engine/importers.js';
 import { PLUS_MINUS_POINTS } from '../engine/gpa.js';
+import { syncConfig, setSyncConfig, serverStatus, saveLogin, forgetLogin, syncNow, syncLine } from '../sync.js';
+import { render } from '../state.js';
 
 export function moreView() {
   const go = (hash) => () => navigate(hash);
@@ -82,6 +84,46 @@ async function importFile() {
   } catch (e) { toast(`Could not read file: ${e.message}`); }
 }
 
+function syncSection() {
+  const cfg = syncConfig() ?? { url: '', token: '', auto: true };
+  const draft = { ...cfg };
+  const status = app.ui.serverStatus;
+  const login = { portal: status?.portalBase ?? app.store.portal.baseURL ?? '', user: '', pass: '' };
+  const check = async () => {
+    try { app.ui.serverStatus = await serverStatus(); setSyncConfig({ ...syncConfig(), loginSaved: !!app.ui.serverStatus.configured }); }
+    catch (e) { app.ui.serverStatus = { error: e.message }; }
+    render();
+  };
+  if (cfg.url && cfg.token && !status) setTimeout(check, 0);
+  const pass = h('input', { type: 'password', autocomplete: 'current-password', placeholder: 'Aeries password' });
+  pass.addEventListener('change', () => { login.pass = pass.value; });
+  return section('Automatic sync (your sync server)', h('div.form',
+    h('p.small.muted', 'Your own sync server signs in to Aeries for you, so the app can fetch your grades with one tap or automatically when you open it. Set it up once on your Mac with sync-server/setup.sh, then enter the address and token it prints.'),
+    field('Server address', input(draft.url, (v) => (draft.url = v.trim()), { type: 'url', placeholder: 'https://academic-intelligence-sync.<you>.workers.dev', autocapitalize: 'off', autocorrect: 'off' })),
+    field('Access token', input(draft.token, (v) => (draft.token = v.trim()), { type: 'password', autocomplete: 'off', placeholder: 'from setup.sh' })),
+    toggle(draft.auto !== false, (v) => (draft.auto = v), 'Sync automatically when I open the app'),
+    h('div.btn-row',
+      button('Save & test connection', async () => { setSyncConfig({ ...draft, loginSaved: cfg.loginSaved }); app.ui.serverStatus = null; await check(); }, 'primary'),
+      cfg.url ? button('Disconnect', () => { setSyncConfig(null); app.ui.serverStatus = null; render(); }, 'danger') : null),
+    status?.error ? h('p.small.bad', status.error) : null,
+    status && !status.error ? h('div',
+      h('p.small.good', `✓ Connected. ${status.configured ? `Aeries login saved for ${status.username} at ${status.portalBase}.` : 'No Aeries login saved yet.'}`),
+      status.lastError ? h('p.small.bad', `Last problem: ${status.lastError}`) : null,
+      h('h4', status.configured ? 'Change Aeries login' : 'Save your Aeries login'),
+      field('Portal address', input(login.portal, (v) => (login.portal = v), { type: 'url', placeholder: 'yourdistrict.aeries.net/student/', autocapitalize: 'off' })),
+      field('Username / email', input('', (v) => (login.user = v), { autocomplete: 'username', autocapitalize: 'off', autocorrect: 'off' })),
+      field('Password', pass),
+      h('p.small.muted', 'Sent once over HTTPS to your server, which checks it with Aeries and stores it encrypted. It is not kept on this phone.'),
+      h('div.btn-row',
+        button('Save login', async () => {
+          try { await saveLogin(login.portal, login.user, login.pass || pass.value); toast('Aeries accepted the login. Syncing…'); pass.value = ''; await check(); await syncNow(); toast('Synced.'); }
+          catch (e) { toast(e.message, 6000); }
+        }, 'primary'),
+        status.configured ? button('Sync now', () => syncNow().then((r) => toast(`Synced ${r.courses} course(s), ${r.changes} change(s).`)).catch((e) => toast(e.message, 6000))) : null,
+        status.configured ? button('Forget login on server', () => confirmSheet('Forget your Aeries login?', 'The server deletes your saved username, password and session.', 'Forget', async () => { try { await forgetLogin(); await check(); toast('Login removed from the server.'); } catch (e) { toast(e.message); } }), 'danger') : null),
+      h('p.small.muted', syncLine())) : null));
+}
+
 export function settingsView() {
   const st = app.store;
   const set = (fn) => mutate((s) => fn(s));
@@ -90,7 +132,8 @@ export function settingsView() {
     h('div.nav-back', h('a', { href: '#/more' }, '‹ More')),
     h('header.large', h('h1', 'Data & Settings')),
     st.meta.synthetic ? h('div.synthetic-note.pad', 'You are viewing SYNTHETIC demo data. Delete it before importing your own.') : null,
-    section('Get your grades',
+    syncSection(),
+    section('Other ways to get your grades',
       row('Paste Aeries capture', null, { sub: 'From the bookmarklet or the Mac app', onClick: pasteCapture }),
       row('Set up the capture bookmarklet', null, { sub: 'One-time Safari setup', onClick: bookmarkletSheet }),
       row('Import file', null, { sub: '.aidata.json from the Mac app, a capture, or an assignments CSV', onClick: importFile }),

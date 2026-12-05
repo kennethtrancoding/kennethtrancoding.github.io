@@ -273,3 +273,8 @@ body.synthetic .synthetic-banner { display: block; }
 .sim-in input.score-in { width: 70px; flex: none; text-align: right; min-height: 34px; padding: 5px 8px; }
 .cat-row input.w-num, .slider-row input.w-num { width: 70px; flex: none; }
 .cat-row input:not(.w-num) { flex: 1; min-width: 0; }
+
+/* sync bar */
+.sync-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 16px 6px; padding: 8px 12px; background: var(--card); border-radius: 10px; font-size: 13px; }
+.small-btn { min-height: 32px; padding: 5px 12px; font-size: 14px; }
+.btn:disabled { opacity: .5; }

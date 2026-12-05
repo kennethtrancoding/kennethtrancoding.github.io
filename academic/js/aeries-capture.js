@@ -30,6 +30,14 @@
     }
     return undefined;
   }
+  /*
+   * makeCapture(env) binds the capture to an environment: the real page in a
+   * browser / WKWebView, or a cookie-carrying fetch + HTML parser on the sync
+   * server. env = { location, fetch, DOMParser, document }.
+   */
+  function makeCapture(env) {
+  var location = env.location, fetch = env.fetch, DOMParser = env.DOMParser, document = env.document;
+
   function portalBase() {
     var path = location.pathname;
     var i = path.toLowerCase().indexOf('/student/');
@@ -185,10 +193,13 @@
   }
 
   function pageHeading(doc) {
+    try { return pageHeadingInner(doc); } catch (e) { return ''; }
+  }
+  function pageHeadingInner(doc) {
     var sel = doc.querySelector('select[id*="Gradebook" i] option:checked, select[id*="gradebook" i] option:checked');
     if (sel) return txt(sel);
     var h = doc.querySelector('h1, h2, .CourseName, [id*="CourseName" i]');
-    return h ? txt(h) : document.title;
+    return h ? txt(h) : (document && document.title) || '';
   }
 
   async function capture() {
@@ -204,7 +215,7 @@
       }
     }
     // Current page: always also read it (works on any gradebook details page).
-    var here = extractTables(document);
+    var here = document ? extractTables(document) : { assignments: [], categories: [] };
     if (here.assignments.length) {
       diag.strategies.push('current-page');
       var heading = pageHeading(document);
@@ -230,11 +241,17 @@
     };
   }
 
-  global.__AI_CAPTURE__ = capture;
+  return capture;
+  }
+
+  global.__AI_CAPTURE_FACTORY__ = makeCapture;
+  global.__AI_CAPTURE__ = function () {
+    return makeCapture({ location: global.location, fetch: global.fetch.bind(global), DOMParser: global.DOMParser, document: global.document })();
+  };
 
   // Bookmarklet mode: run, then put the JSON on the clipboard (with a visible fallback).
   if (global.__AI_BOOKMARKLET__) {
-    capture().then(function (res) {
+    global.__AI_CAPTURE__().then(function (res) {
       var json = JSON.stringify(res);
       var box = document.createElement('div');
       box.style.cssText = 'position:fixed;inset:12px;z-index:2147483647;background:#fff;color:#111;border:1px solid #888;border-radius:10px;padding:14px;font:14px -apple-system,system-ui;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 30px rgba(0,0,0,.3)';
