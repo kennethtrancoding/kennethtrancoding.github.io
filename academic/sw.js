@@ -1,6 +1,6 @@
 // Offline support: the app shell is cached so the home-screen app opens with no
 // network. Academic data is in localStorage, never in this cache.
-const VERSION = 'ai-202612041617';
+const VERSION = 'ai-202612041626';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/state.js', 'js/sync.js', 'js/projection-worker.js', 'js/aeries-capture.js',

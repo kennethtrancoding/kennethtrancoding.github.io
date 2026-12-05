@@ -98,9 +98,9 @@ function syncSection() {
   const pass = h('input', { type: 'password', autocomplete: 'current-password', placeholder: 'Aeries password' });
   pass.addEventListener('change', () => { login.pass = pass.value; });
   return section('Automatic sync (your sync server)', h('div.form',
-    h('p.small.muted', 'Your own sync server signs in to Aeries for you, so the app can fetch your grades with one tap or automatically when you open it. Set it up once on your Mac with sync-server/setup.sh, then enter the address and token it prints.'),
-    field('Server address', input(draft.url, (v) => (draft.url = v.trim()), { type: 'url', placeholder: 'https://academic-intelligence-sync.<you>.workers.dev', autocapitalize: 'off', autocorrect: 'off' })),
-    field('Access token', input(draft.token, (v) => (draft.token = v.trim()), { type: 'password', autocomplete: 'off', placeholder: 'from setup.sh' })),
+    h('p.small.muted', 'Your own sync server signs in to Aeries for you, so the app can fetch your grades with one tap or automatically when you open it. It runs on your own AWS account. Set it up once on your Mac with sync-server/deploy.sh, then enter the address and token it prints.'),
+    field('Server address', input(draft.url, (v) => (draft.url = v.trim()), { type: 'url', placeholder: 'https://….lambda-url.us-west-1.on.aws', autocapitalize: 'off', autocorrect: 'off' })),
+    field('Access token', input(draft.token, (v) => (draft.token = v.trim()), { type: 'password', autocomplete: 'off', placeholder: 'from deploy.sh' })),
     toggle(draft.auto !== false, (v) => (draft.auto = v), 'Sync automatically when I open the app'),
     h('div.btn-row',
       button('Save & test connection', async () => { setSyncConfig({ ...draft, loginSaved: cfg.loginSaved }); app.ui.serverStatus = null; await check(); }, 'primary'),

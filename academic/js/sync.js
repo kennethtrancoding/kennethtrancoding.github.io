@@ -1,5 +1,5 @@
-// Talks to your personal sync server (sync-server/, a Cloudflare Worker on your
-// own account). The server address + access token live in this device's
+// Talks to your personal sync server (sync-server/, an AWS Lambda on your own
+// account). The server address + access token live in this device's
 // localStorage, separate from your academic data (so they're never exported).
 // Your Aeries password is sent once to your server and is not stored here.
 import { app, render, ingestCapture } from './state.js';
